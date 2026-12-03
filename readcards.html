@@ -9,7 +9,7 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts.css">
 <style>
   :root {
     --bg: #FFFFFF;
@@ -1263,9 +1263,9 @@ function handleSubmit() {
     } else if (nCorrect > 0) {
       setFeedback(`${nCorrect} letter${nCorrect > 1 ? 's' : ''} in the right spot! 🎯`, 'hint');
     } else if (nPresent > 0) {
-      setFeedback(`Right letters, wrong spots — keep shuffling! 🔄`, 'hint');
+      setFeedback(`Right letters, wrong spots. Keep shuffling! 🔄`, 'hint');
     } else {
-      setFeedback(`None of those — try different letters! 💭`, 'bad');
+      setFeedback(`None of those. Try different letters! 💭`, 'bad');
     }
   }
 }
@@ -1307,7 +1307,7 @@ function handleFailed() {
   renderInput(); // clears input area
 
   setFeedback(
-    `The word was ${currentWord.word.toUpperCase()} — you'll nail the next one! 💪`,
+    `The word was ${currentWord.word.toUpperCase()}. You'll nail the next one! 💪`,
     'bad'
   );
   showNextOrEnd();
@@ -1380,7 +1380,7 @@ function markDidntKnow() {
 
   document.getElementById('btnGotIt').style.display     = 'none';
   document.getElementById('btnDidntKnow').style.display = 'none';
-  setFeedback(`No worries — you\'ll remember it next time! 💪`, 'bad');
+  setFeedback(`No worries, you\'ll remember it next time! 💪`, 'bad');
 
   const isLastWord = wordsPlayed + 1 >= WORDS_PER_ROUND;
   setTimeout(() => {
@@ -1501,7 +1501,7 @@ function renderLeaderboard(board) {
     el.innerHTML = `
       <div class="lb-wrap">
         <div class="lb-title">🏆 ${label} Top Scores</div>
-        <div class="lb-empty">No scores yet — you're first! 🌟</div>
+        <div class="lb-empty">No scores yet. You're first! 🌟</div>
       </div>`;
     return;
   }

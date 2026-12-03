@@ -1,10 +1,10 @@
 /* Pathwords offline support.
    Pages and files are saved on the device so games open with no internet.
    Bump VERSION whenever files change so devices pick up the new copy. */
-const VERSION = 'pw-v6';
+const VERSION = 'pw-v7';
 const CORE = [
   './', './index.html', './choicewords.html', './readcards.html', './crosspaths.html', './checklist.html', './trail.html', './fourwords.html', './detective.html', './butterfly.html', './assets/words-en.js', './assets/checklist-words.js',
-  './assets/pw.js', './manifest.webmanifest',
+  './assets/pw.js', './assets/fonts.css', './assets/fonts/dmsans.woff2', './assets/fonts/fraunces.woff2', './assets/fonts/nunito.woff2', './assets/fonts/fredokaone.woff2', './privacy.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 
@@ -24,8 +24,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   const sameOrigin = url.origin === self.location.origin;
-  const isFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (!sameOrigin && !isFont) return; // e.g. dictionary lookups go straight to the network
+  if (!sameOrigin) return;
 
   // Show the saved copy right away, then refresh it in the background.
   e.respondWith(

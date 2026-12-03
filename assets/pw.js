@@ -8,7 +8,7 @@
     { id: 'garden',     name: 'ChoiceWords',     blurb: 'Make words from 9 garden letters', url: 'choicewords.html',    color: '#FF8A65', accent: '#FFE6DC', deep: '#C43E12' },
     { id: 'readcards',  name: 'ReadCards',       blurb: 'Spell the word on the card',      url: 'readcards.html',  color: '#00BFA5', accent: '#D7F2EE', deep: '#00695C' },
     { id: 'crosspaths', name: 'CrossPaths',      blurb: 'Fit the words together',          url: 'crosspaths.html', color: '#7C5CFF', accent: '#E6DFFF', deep: '#4527A0' },
-    { id: 'checklist',  name: 'CheckList',       blurb: 'Name things in a group',          url: null,              color: '#29A3E0', accent: '#D6EEFA', deep: '#0B5F87' },
+    { id: 'checklist',  name: 'CheckList',       blurb: 'Name things in a group',          url: 'checklist.html',              color: '#29A3E0', accent: '#D6EEFA', deep: '#0B5F87' },
     { id: 'trail',      name: 'Pathwords Trail', blurb: 'Trace a word through the letters', url: null,             color: '#EF5350', accent: '#FDE0E0', deep: '#B71C1C' },
     { id: 'fourwords',  name: 'FourWords',       blurb: 'Change one letter at a time',     url: null,              color: '#4CAF50', accent: '#D6EED7', deep: '#2E7D32' },
     { id: 'detective',  name: 'Word Detective',  blurb: 'Find the missing letters',        url: null,              color: '#F5A623', accent: '#FCE7C4', deep: '#8A5700' },

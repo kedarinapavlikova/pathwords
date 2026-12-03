@@ -1,9 +1,9 @@
 /* Pathwords offline support.
    Pages and files are saved on the device so games open with no internet.
    Bump VERSION whenever files change so devices pick up the new copy. */
-const VERSION = 'pw-v1';
+const VERSION = 'pw-v2';
 const CORE = [
-  './', './index.html', './choicewords.html', './readcards.html', './crosspaths.html',
+  './', './index.html', './choicewords.html', './readcards.html', './crosspaths.html', './checklist.html', './assets/checklist-words.js',
   './assets/pw.js', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];

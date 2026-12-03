@@ -12,7 +12,7 @@ No ads. No accounts. Progress is saved only on the device.
 | ChoiceWords: make words from 9 garden letters | `choicewords.html` | Live |
 | ReadCards: spell the word on the card | `readcards.html` | Live |
 | CrossPaths: mini crosswords (Sprout 3×3, Bloom 4×4) | `crosspaths.html` | Live |
-| CheckList: name things in a group | | Coming soon |
+| CheckList: name things in a group (6 lists, goals of 3/5/7) | `checklist.html` | Live |
 | Pathwords Trail: trace a word through the letters | | Coming soon |
 | FourWords: change one letter at a time | | Coming soon |
 | Word Detective: find the missing letters | | Coming soon |
@@ -31,3 +31,7 @@ No ads. No accounts. Progress is saved only on the device.
 Open `crosspaths.html`, find `SETS`, and add a line: `["Name","🙂","TOP","BOTTOM","LEFT","RIGHT"]`.
 The first letters of TOP and LEFT must match, the last of TOP and first of RIGHT, and so on around the square.
 Add a clue for any new word in `CLUES`. Bump `VERSION` in `sw.js` after any change.
+
+## Adding a CheckList word
+
+Open `assets/checklist-words.js` and add a line like `'otter|🦦|sea otter'` to a category: the word, a picture, then other spellings. Plurals are accepted automatically.

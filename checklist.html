@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CheckList · Pathwords</title>
+<meta name="theme-color" content="#EEF7FD">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--b:#29A3E0;--b-deep:#0B5F87;--b-soft:#D6EEFA;--b-bg:#EEF7FD;--ink:#2D2D2D;--muted:#5C564D;--ok:#2E7D32;--ok-soft:#E3F3E4;--warn:#9A5B00;--warn-soft:#FFF1D6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#E3EFF6}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
+.app{width:100%;max-width:520px;background:var(--b-bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:560px){.app{margin:24px 0;min-height:auto;border-radius:28px;box-shadow:0 8px 40px rgba(0,0,0,.10);overflow:hidden}}
+button,input{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--b-deep);outline-offset:2px}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.on{display:flex}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 10px}
+.round{width:48px;height:48px;border-radius:16px;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
+.round:active{transform:scale(.94)}
+.title{flex:1;text-align:center;min-width:0}
+.title h1{font-family:'Fraunces',Georgia,serif;font-size:23px;color:var(--b-deep);line-height:1.1}
+.title p{font-size:14px;color:var(--muted);margin-top:2px}
+.chip{display:flex;align-items:center;justify-content:center;gap:5px;background:#fff;border-radius:16px;padding:0 12px;height:48px;min-width:48px;font-weight:700;font-size:16px;color:var(--b-deep);box-shadow:0 2px 8px rgba(0,0,0,.06);font-variant-numeric:tabular-nums}
+
+/* Picker */
+.sec{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--b-deep);padding:8px 18px 8px}
+.levels{display:flex;gap:8px;padding:0 16px 8px}
+.lv{flex:1;min-height:60px;border:none;border-radius:16px;background:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);line-height:1.2}
+.lv small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.lv[aria-pressed="true"]{background:var(--b-deep);color:#fff}
+.lv[aria-pressed="true"] small{color:rgba(255,255,255,.9)}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 20px}
+.cat{border:none;border-radius:20px;background:#fff;min-height:118px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;box-shadow:0 2px 10px rgba(11,95,135,.08);text-align:left}
+.cat:active{transform:scale(.97)}
+.cat .em{font-size:38px;line-height:1}
+.cat .nm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:19px}
+.cat .dots{display:flex;gap:4px;font-size:12.5px;color:var(--muted);font-weight:600;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#DCD6CC}
+.dot.on{background:var(--ok)}
+
+/* Play */
+.prompt{margin:2px 14px 0;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 2px 12px rgba(11,95,135,.08)}
+.prompt .q{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;line-height:1.2}
+.boxes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.box{width:30px;height:30px;border-radius:9px;border:2.5px solid #C9DCE6;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;transition:background .15s ease,border-color .15s ease}
+.box.on{background:var(--ok);border-color:var(--ok)}
+.box.bonus{background:#FFB300;border-color:#FFB300}
+.entry{display:flex;gap:8px;padding:12px 14px 0}
+.entry input{flex:1;min-width:0;height:58px;border-radius:16px;border:2.5px solid #C9DCE6;background:#fff;padding:0 16px;font-size:22px;font-weight:600;letter-spacing:.3px}
+.entry input:focus{border-color:var(--b);outline:none}
+.entry button{min-width:80px;height:58px;border:none;border-radius:16px;background:var(--b-deep);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+.entry button:active{transform:scale(.96)}
+.fb{min-height:52px;margin:8px 14px 0;padding:10px 14px;border-radius:14px;font-size:16px;font-weight:600;line-height:1.35;display:flex;align-items:center;gap:8px}
+.fb:empty{background:transparent;padding:0}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.meant{background:var(--warn-soft);color:var(--warn)}
+.fb.no{background:#fff;color:var(--muted)}
+.row{display:flex;gap:8px;padding:8px 14px 0}
+.soft{flex:1;min-height:50px;border:none;border-radius:14px;background:#fff;font-weight:700;font-size:15.5px;color:var(--b-deep);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.soft[aria-pressed="true"]{background:var(--b-soft)}
+.hints{display:none;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 14px 0}
+.hints.on{display:grid}
+.hint{border:none;background:#fff;border-radius:16px;aspect-ratio:1;font-size:34px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center}
+.hint:active{transform:scale(.92)}
+.hnote{grid-column:1/-1;font-size:13.5px;color:var(--muted);text-align:center}
+.found{list-style:none;padding:12px 14px 0;display:flex;flex-direction:column;gap:6px}
+.found li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;font-size:18px;font-weight:600;animation:slide .25s ease}
+.found li .tick{width:26px;height:26px;border-radius:8px;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.found li .e{font-size:22px}
+.done{margin:16px 14px 0;min-height:58px;border:none;border-radius:18px;background:var(--b);color:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(41,163,224,.35)}
+.done:active{transform:scale(.97)}
+@keyframes slide{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.wig{animation:wig .35s ease}
+
+/* Results */
+.res{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 20px 10px}
+.res .em{font-size:64px;line-height:1;margin-top:8px}
+.res h2{font-family:'Fraunces',Georgia,serif;font-size:30px;margin:10px 0 6px;color:var(--b-deep)}
+.res p{font-size:17px;color:var(--muted);line-height:1.45;max-width:320px}
+.res .pw-stars{display:inline-flex;gap:5px;margin:14px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 18px}
+.chips span{background:#fff;border-radius:999px;padding:8px 12px;font-weight:600;font-size:15px}
+.big{display:block;width:100%;max-width:340px;min-height:56px;border:none;border-radius:16px;background:var(--b-deep);color:#fff;font-weight:700;font-size:17px;cursor:pointer;margin-top:10px}
+.big.alt{background:#fff;color:var(--b-deep);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.confetti{position:fixed;top:-20px;font-size:22px;pointer-events:none;z-index:70;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <section class="screen on" id="pick">
+    <div class="bar">
+      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5F87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <div class="title"><h1>CheckList</h1><p>How many can you name?</p></div>
+      <div class="chip" id="pickStars"></div>
+    </div>
+    <div class="sec" id="lvLabel">1. How many?</div>
+    <div class="levels" role="group" aria-labelledby="lvLabel">
+      <button class="lv" data-lv="0">🌱 Easy<small>Name 3</small></button>
+      <button class="lv" data-lv="1">🌸 Medium<small>Name 5</small></button>
+      <button class="lv" data-lv="2">🌳 Challenge<small>Name 7</small></button>
+    </div>
+    <div class="sec">2. Pick a list</div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="screen" id="play">
+    <div class="bar">
+      <button class="round" id="quit" aria-label="Back to lists"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5F87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="title"><h1 id="catTitle"></h1><p id="lvTitle"></p></div>
+      <div class="chip" id="timer" aria-label="Time">0:00</div>
+    </div>
+    <div class="prompt">
+      <div class="q" id="question"></div>
+      <div class="boxes" id="boxes" aria-hidden="true"></div>
+    </div>
+    <form class="entry" id="form" autocomplete="off">
+      <input id="inp" type="text" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Type a word" placeholder="Type one here">
+      <button type="submit">Add</button>
+    </form>
+    <div class="fb" id="fb" role="status" aria-live="polite"></div>
+    <div class="row">
+      <button class="soft" id="hintBtn" aria-pressed="false">💡 Picture hints</button>
+      <button class="soft" id="sayBtn">🔊 Read it</button>
+    </div>
+    <div class="hints" id="hints"></div>
+    <ul class="found" id="found" aria-label="Your list"></ul>
+    <button class="done" id="doneBtn">I'm done! How did I do?</button>
+  </section>
+
+  <section class="screen" id="results">
+    <div class="bar">
+      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5F87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <div class="title"><h1>CheckList</h1></div>
+      <div style="width:48px"></div>
+    </div>
+    <div class="res">
+      <div class="em" id="resEmoji">🎉</div>
+      <h2 id="resTitle"></h2>
+      <p id="resBody"></p>
+      <div id="resStars"></div>
+      <div class="chips" id="resChips"></div>
+      <button class="big" id="again">Play again</button>
+      <button class="big alt" id="other">Pick another list</button>
+    </div>
+  </section>
+</div>
+
+<script src="assets/pw.js"></script>
+<script src="assets/checklist-words.js"></script>
+<script>
+var LEVELS = [{name:'Easy', emoji:'🌱', target:3}, {name:'Medium', emoji:'🌸', target:5}, {name:'Challenge', emoji:'🌳', target:7}];
+var SINGULAR = {animals:'animal', foods:'food', sports:'sport', jobs:'job', transportation:'thing that goes', nature:'thing in nature'};
+var QUESTION = {animals:'Name some animals!', foods:'Name some foods!', sports:'Name some sports!', jobs:'Name some jobs!', transportation:'Name things that go!', nature:'Name things in nature!'};
+
+/* ---------- Word data ---------- */
+function norm(s){ return (s||'').toLowerCase().replace(/[’']/g,'').replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ').trim(); }
+function forms(w){
+  var out = [w, w.replace(/ /g,'')];
+  if (/[^aeiou]y$/.test(w)) out.push(w.slice(0,-1)+'ies');
+  if (/(s|x|z|ch|sh|o)$/.test(w)) out.push(w+'es');
+  out.push(w+'s');
+  if (/s$/.test(w)) out.push(w.slice(0,-1));
+  return out;
+}
+var CATS = CHECKLIST_CATEGORIES.map(function(c){
+  var byWord = {}, list = [];
+  c.words.forEach(function(line){
+    var parts = line.split('|'), word = norm(parts[0]);
+    var e = byWord[word];
+    if (!e){ e = byWord[word] = {word:word, emoji:parts[1]||'✔️', variants:{}}; list.push(e); }
+    [word].concat((parts[2]||'').split(',').map(norm).filter(Boolean)).forEach(function(v){
+      forms(v).forEach(function(f){ e.variants[f] = 1; });
+    });
+  });
+  return {id:c.id, name:c.name, emoji:c.emoji, color:c.color, entries:list};
+});
+function cat(id){ return CATS.filter(function(c){ return c.id===id; })[0]; }
+
+function lev(a, b){
+  // Edit distance where swapping two neighbour letters counts as one slip.
+  if (a===b) return 0;
+  var m=a.length, n=b.length; if (Math.abs(m-n)>2) return 9;
+  var d=[], i, j;
+  for (i=0;i<=m;i++){ d[i]=[i]; }
+  for (j=0;j<=n;j++){ d[0][j]=j; }
+  for (i=1;i<=m;i++) for (j=1;j<=n;j++){
+    var cost = a[i-1]===b[j-1] ? 0 : 1;
+    d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+cost);
+    if (i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2]+1);
+  }
+  return d[m][n];
+}
+function allowed(len){ return len<=3 ? 0 : len<=5 ? 1 : 2; }
+// Returns {entry, exact} or null.
+function findIn(c, text){
+  var best=null, bestD=99, bestV='';
+  for (var i=0;i<c.entries.length;i++){
+    var e=c.entries[i];
+    if (e.variants[text]) return {entry:e, exact:true, label:text};
+  }
+  if (text.length < 3) return null;
+  c.entries.forEach(function(e){
+    Object.keys(e.variants).forEach(function(v){
+      var d = lev(text, v);
+      if (d <= allowed(v.length) && (d < bestD || (d===bestD && v.length < bestV.length))){ bestD=d; best=e; bestV=v; }
+    });
+  });
+  return best ? {entry:best, exact:false, label:bestV} : null;
+}
+
+/* ---------- State ---------- */
+var level = 1;
+try { var sl = parseInt(localStorage.getItem('cl-level'),10); if (sl>=0 && sl<=2) level = sl; } catch(e){}
+var C=null, found=[], t0=0, tick=null, celebrated=false, hintSet=[];
+
+function show(id){ document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); }); window.scrollTo(0,0); }
+function saved(){ return PW.get('checklist'); }
+
+function renderPick(){
+  var g = saved();
+  document.getElementById('pickStars').innerHTML = PW.stars(1,1,'#FFB300',18) + '<span>' + (g.stars||0) + '</span>';
+  document.querySelectorAll('.lv').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.lv===level)); });
+  var box = document.getElementById('cats'); box.innerHTML='';
+  CATS.forEach(function(c){
+    var rec = (g.cats && g.cats[c.id]) || {};
+    var dots = LEVELS.map(function(L,i){ return '<span class="dot'+(rec['lv'+i]?' on':'')+'"></span>'; }).join('');
+    var b = document.createElement('button'); b.className='cat';
+    b.innerHTML = '<span class="em" aria-hidden="true">'+c.emoji+'</span><span class="nm">'+c.name+'</span><span class="dots">'+dots+(rec.best?' Best: '+rec.best:'')+'</span>';
+    b.setAttribute('aria-label', c.name + (rec.best ? '. Best list: '+rec.best+' words' : ''));
+    b.onclick = function(){ start(c.id); };
+    box.appendChild(b);
+  });
+}
+document.querySelectorAll('.lv').forEach(function(b){
+  b.onclick = function(){ level = +b.dataset.lv; try{ localStorage.setItem('cl-level', level); }catch(e){} renderPick(); };
+});
+
+function start(id){
+  C = cat(id); found=[]; celebrated=false;
+  document.getElementById('catTitle').textContent = C.emoji + ' ' + C.name;
+  document.getElementById('lvTitle').textContent = LEVELS[level].emoji + ' ' + LEVELS[level].name + ' · name ' + LEVELS[level].target;
+  document.getElementById('question').textContent = QUESTION[C.id] || ('Name some ' + C.name.toLowerCase() + '!');
+  document.getElementById('found').innerHTML='';
+  setFb('', '');
+  document.getElementById('inp').value='';
+  document.getElementById('hints').classList.remove('on');
+  document.getElementById('hintBtn').setAttribute('aria-pressed','false');
+  pickHints(); renderBoxes();
+  t0 = Date.now(); clearInterval(tick); tick = setInterval(renderTimer, 1000); renderTimer();
+  show('play');
+  setTimeout(function(){ document.getElementById('inp').focus(); }, 50);
+}
+function secs(){ return Math.max(0, Math.round((Date.now()-t0)/1000)); }
+function fmt(s){ return Math.floor(s/60) + ':' + ('0'+(s%60)).slice(-2); }
+function renderTimer(){ document.getElementById('timer').textContent = fmt(secs()); }
+
+function renderBoxes(){
+  var target = LEVELS[level].target, n = Math.max(target, found.length), h='';
+  for (var i=0;i<n;i++) h += '<span class="box'+(i<found.length ? (i<target?' on':' bonus') : '')+'">'+(i<found.length?(i<target?'✓':'★'):'')+'</span>';
+  document.getElementById('boxes').innerHTML = h;
+}
+function setFb(cls, html){ var f=document.getElementById('fb'); f.className='fb '+cls; f.innerHTML=html; }
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function esc(s){ return s.replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
+
+function submit(raw){
+  var text = norm(raw);
+  if (!text) return;
+  var m = findIn(C, text);
+  if (!m){
+    // Is it from another list? Say so kindly.
+    for (var i=0;i<CATS.length;i++){
+      if (CATS[i]===C) continue;
+      var o = CATS[i].entries.filter(function(e){ return e.variants[text]; })[0];
+      if (o){ setFb('no', o.emoji+' '+esc(cap(o.word))+' is a '+(SINGULAR[CATS[i].id]||'word')+'! Try '+(/^[aeiou]/.test(SINGULAR[C.id])?'an ':'a ')+SINGULAR[C.id]+'.'); return wiggleInput(); }
+    }
+    setFb('no', '🤔 Hmm, I don’t know “'+esc(raw.trim())+'” yet. Try another one!');
+    return wiggleInput();
+  }
+  var e = m.entry;
+  if (found.indexOf(e) >= 0){ setFb('no', '✨ You already have '+esc(e.word)+'!'); return wiggleInput(); }
+  found.push(e); e._label = m.label;
+  var li = document.createElement('li');
+  li.innerHTML = '<span class="tick" aria-hidden="true">✓</span><span class="e" aria-hidden="true">'+e.emoji+'</span><span>'+esc(cap(m.label))+'</span>';
+  document.getElementById('found').prepend(li);
+  if (m.exact) setFb('ok', e.emoji+' Yes! <b>'+esc(cap(m.label))+'</b> ✅');
+  else setFb('meant', e.emoji+' You meant: <b>'+esc(m.label)+'</b>! ✅');
+  document.getElementById('inp').value='';
+  renderBoxes(); pickHints();
+  var target = LEVELS[level].target;
+  if (found.length === target && !celebrated){
+    celebrated = true;
+    confetti();
+    setFb('ok', '🎉 You did it! '+target+' on your list! Keep going for bonus stars, or tap "I’m done".');
+    PW.speak('You did it!');
+  }
+}
+function wiggleInput(){ var i=document.getElementById('inp'); i.classList.remove('wig'); void i.offsetWidth; i.classList.add('wig'); i.select(); }
+
+function pickHints(){
+  var left = C.entries.filter(function(e){ return found.indexOf(e)<0; });
+  // Keep the same pictures until one gets used, so hints don't jump around.
+  hintSet = hintSet.filter(function(e){ return left.indexOf(e)>=0 && e._cat===C.id; });
+  var pool = left.filter(function(e){ return hintSet.indexOf(e)<0; });
+  while (hintSet.length < 8 && pool.length){ var k = Math.floor(Math.random()*pool.length); var e = pool.splice(k,1)[0]; e._cat=C.id; hintSet.push(e); }
+  var h = document.getElementById('hints'); h.innerHTML='';
+  hintSet.forEach(function(e){
+    var b = document.createElement('button'); b.className='hint'; b.type='button'; b.textContent=e.emoji;
+    b.setAttribute('aria-label','Picture hint');
+    b.onclick = function(){ b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); PW.speak(e.word); };
+    h.appendChild(b);
+  });
+  var note = document.createElement('div'); note.className='hnote';
+  note.textContent = PW.canSpeak() ? 'Tap a picture to hear it, then spell it!' : 'What is in the picture? Spell it!';
+  h.appendChild(note);
+}
+
+function finish(){
+  clearInterval(tick);
+  var s = secs(), n = found.length, target = LEVELS[level].target, hit = n >= target;
+  var g = PW.update('checklist', function(g){
+    g.cats = g.cats || {};
+    var r = g.cats[C.id] = g.cats[C.id] || {};
+    r.best = Math.max(r.best||0, n);
+    if (hit) r['lv'+level] = true;
+    if (hit) g.stars = Math.max(g.stars||0, level+1);
+  });
+  var timeTxt = s < 60 ? s+(s===1?' second':' seconds') : Math.floor(s/60)+' min '+(s%60)+' sec';
+  var word = n===1 ? SINGULAR[C.id] : (C.id==='transportation' ? 'things that go' : C.id==='nature' ? 'things in nature' : C.name.toLowerCase());
+  document.getElementById('resEmoji').textContent = hit ? (n > target ? '🌟' : '🎉') : (n ? '👏' : '🌱');
+  document.getElementById('resTitle').textContent = hit ? (n > target ? 'Superstar list!' : 'You did it!') : (n ? 'Nice try!' : 'Let’s try again!');
+  document.getElementById('resBody').textContent = n
+    ? 'You named '+n+' '+word+' in '+timeTxt+'.' + (hit ? '' : ' Your goal was '+target+'. You can do it!')
+    : 'Tap Play again and use 💡 Picture hints for ideas.';
+  document.getElementById('resStars').innerHTML = hit ? PW.stars(level+1, 3, '#FFB300', 34) : '';
+  document.getElementById('resChips').innerHTML = found.slice().map(function(e){ return '<span>'+e.emoji+' '+esc(e._label||e.word)+'</span>'; }).join('');
+  show('results');
+  if (hit) confetti();
+}
+
+function confetti(){
+  var bits=['✅','⭐','💙','✨','🎉'];
+  for (var i=0;i<18;i++){ var s=document.createElement('span'); s.className='confetti'; s.textContent=bits[i%bits.length];
+    s.style.left=(Math.random()*100)+'vw'; s.style.animationDelay=(Math.random()*.4)+'s'; document.body.appendChild(s);
+    setTimeout(function(el){ return function(){ el.remove(); }; }(s), 2200); }
+}
+
+document.getElementById('form').addEventListener('submit', function(ev){ ev.preventDefault(); submit(document.getElementById('inp').value); document.getElementById('inp').focus(); });
+document.getElementById('hintBtn').onclick = function(){
+  var h=document.getElementById('hints'), on=!h.classList.contains('on');
+  h.classList.toggle('on', on); this.setAttribute('aria-pressed', String(on));
+};
+document.getElementById('sayBtn').onclick = function(){ PW.speak((QUESTION[C.id]||'') + ' Can you name ' + LEVELS[level].target + '?'); };
+if (!PW.canSpeak()) document.getElementById('sayBtn').style.display='none';
+document.getElementById('doneBtn').onclick = finish;
+document.getElementById('quit').onclick = function(){ clearInterval(tick); renderPick(); show('pick'); };
+document.getElementById('again').onclick = function(){ start(C.id); };
+document.getElementById('other').onclick = function(){ renderPick(); show('pick'); };
+renderPick();
+</script>
+</body>
+</html>

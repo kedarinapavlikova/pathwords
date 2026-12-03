@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pathwords Trail · Pathwords</title>
+<meta name="theme-color" content="#FFF3F2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--r:#EF5350;--r-deep:#B71C1C;--r-soft:#FDE0E0;--bg:#FFF3F2;--ink:#2D2D2D;--muted:#5C564D;--ok:#2E7D32;--tile:84px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#F7E4E2}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
+.app{width:100%;max-width:520px;background:var(--bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+@media(min-width:560px){.app{margin:24px 0;min-height:auto;border-radius:28px;box-shadow:0 8px 40px rgba(0,0,0,.10);overflow:hidden}}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--r-deep);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 8px}
+.round{width:48px;height:48px;border-radius:16px;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
+.round:active{transform:scale(.94)}
+.title{flex:1;text-align:center;min-width:0}
+.title h1{font-family:'Fraunces',Georgia,serif;font-size:23px;color:var(--r-deep);line-height:1.1}
+.title p{font-size:14px;color:var(--muted);margin-top:2px}
+.chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:16px;padding:0 12px;height:48px;font-weight:700;font-size:16px;color:#7A5A00;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+
+.sizes{display:flex;gap:8px;padding:2px 14px 0}
+.size{flex:1;min-height:46px;border:none;border-radius:14px;background:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.size[aria-pressed="true"]{background:var(--r-deep);color:#fff}
+
+.goal{margin:10px 14px 0;padding:10px 14px;background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(183,28,28,.07);display:flex;align-items:center;gap:12px}
+.goal .num{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:26px;color:var(--r-deep);min-width:54px;text-align:center;line-height:1}
+.goal .num small{display:block;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.goal .mid{flex:1;min-width:0}
+.goal .lbl{font-size:14px;color:var(--muted);font-weight:600}
+.track{height:12px;border-radius:999px;background:var(--r-soft);margin-top:6px;position:relative;overflow:visible}
+.fill{height:100%;border-radius:999px;background:var(--r);width:0;transition:width .3s ease}
+.mark{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:16px;line-height:1;filter:grayscale(1);opacity:.5}
+.mark.on{filter:none;opacity:1}
+
+.word{height:60px;margin:10px 14px 0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:34px;letter-spacing:3px;color:var(--r-deep)}
+.word .tip{font-family:'DM Sans',sans-serif;font-weight:600;font-size:16px;letter-spacing:0;color:var(--muted)}
+.word.good{color:var(--ok)}
+.word.meh{color:var(--muted)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .35s ease}
+
+.board-wrap{display:flex;justify-content:center;padding:6px 0 4px}
+.board{position:relative;display:grid;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile{width:var(--tile);height:var(--tile);border-radius:20px;background:#fff;border:none;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:calc(var(--tile)*.46);color:var(--ink);box-shadow:0 3px 0 #F2C9C6,0 4px 10px rgba(183,28,28,.08);cursor:pointer;position:relative;z-index:1;transition:transform .08s ease,background .1s ease}
+.tile.on{background:var(--r);color:#fff;box-shadow:0 3px 0 var(--r-deep);transform:scale(1.04)}
+.tile.last{background:var(--r-deep)}
+.tile.hint{animation:glow 1s ease 3}
+@keyframes glow{50%{background:#FFE082;transform:scale(1.08)}}
+svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+.acts{display:flex;gap:8px;padding:10px 14px 0}
+.act{flex:1;min-height:52px;border:none;border-radius:16px;background:#fff;font-weight:700;font-size:15.5px;color:var(--r-deep);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.act.main{background:var(--r-deep);color:#fff}
+.act:disabled{opacity:.45}
+.act:active{transform:scale(.96)}
+.found{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 0}
+.found span{background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:15px;text-transform:lowercase;animation:pop .3s ease}
+.found span.rare{background:#FFF1C9}
+.found .empty{background:none;color:var(--muted);font-weight:500;padding:4px 2px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.howto{font-size:14px;color:var(--muted);text-align:center;padding:2px 20px 0}
+.confetti{position:fixed;top:-20px;font-size:22px;pointer-events:none;z-index:70;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.loading{padding:60px 20px;text-align:center;color:var(--muted);font-size:16px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <div class="title"><h1>Pathwords Trail</h1><p>Slide through letters to make words</p></div>
+    <div class="chip" id="starChip"></div>
+  </div>
+  <div class="sizes" role="group" aria-label="Board size">
+    <button class="size" data-n="3">🌱 Little (3×3)</button>
+    <button class="size" data-n="4">🌸 Big (4×4)</button>
+  </div>
+  <div class="goal">
+    <div class="num"><span id="foundN">0</span><small id="hidingN">of 0</small></div>
+    <div class="mid">
+      <div class="lbl" id="goalLbl">Find words to earn stars</div>
+      <div class="track" id="track"><div class="fill" id="fill"></div></div>
+    </div>
+  </div>
+  <div class="word" id="word" aria-live="polite"><span class="tip">Slide your finger from letter to letter</span></div>
+  <div class="board-wrap"><div class="board" id="board" aria-label="Letter board"><div class="loading">Planting letters…</div></div></div>
+  <div class="acts">
+    <button class="act" id="clearBtn" disabled>✖ Clear</button>
+    <button class="act main" id="goBtn" disabled>✔ Check</button>
+  </div>
+  <div class="acts">
+    <button class="act" id="hintBtn">💡 Hint</button>
+    <button class="act" id="newBtn">🔄 New board</button>
+  </div>
+  <div class="found" id="found" aria-label="Words found"></div>
+</div>
+
+<script src="assets/pw.js"></script>
+<script src="assets/words-en.js"></script>
+<script>
+/* ---------- Settings ---------- */
+var DIAGONALS = true;            // true: any touching letter (like Boggle). false: up/down/left/right only.
+var MIN_LEN = 2;
+var GOALS = {3: [3, 6, 10], 4: [5, 12, 20]};   // words needed for 1, 2, 3 stars on one board
+var BAG = 'EEEEEEEEEEEEAAAAAAAAAIIIIIIIOOOOOOOTTTTTTTNNNNNNRRRRRRSSSSSSLLLLUUUDDDDGGGBBCCMMPPFFHHWWYYKV';
+
+/* ---------- Dictionary ---------- */
+var VALID = new Set(), COMMON = new Set(), PREFIX = new Set();
+(function(){
+  PW_WORDS.split(' ').forEach(function(t){
+    var w = t.charAt(0)==='*' ? t.slice(1) : t;
+    if (t.charAt(0)==='*') COMMON.add(w);
+    VALID.add(w);
+    for (var i=1;i<w.length;i++) PREFIX.add(w.slice(0,i));
+  });
+})();
+
+/* ---------- Board ---------- */
+var N = 3, letters = [], allWords = [], goalWords = [], found = [], path = [];
+try { var sn = parseInt(localStorage.getItem('trail-size'),10); if (sn===3||sn===4) N = sn; } catch(e){}
+
+function neighbours(i){
+  var r=Math.floor(i/N), c=i%N, out=[];
+  for (var dr=-1;dr<=1;dr++) for (var dc=-1;dc<=1;dc++){
+    if (!dr && !dc) continue;
+    if (!DIAGONALS && dr && dc) continue;
+    var rr=r+dr, cc=c+dc;
+    if (rr>=0 && rr<N && cc>=0 && cc<N) out.push(rr*N+cc);
+  }
+  return out;
+}
+function solve(ls){
+  var words = {};
+  function dfs(i, used, s){
+    s += ls[i].toLowerCase();
+    if (s.length >= MIN_LEN && VALID.has(s)) words[s] = 1;
+    if (!PREFIX.has(s)) return;
+    used[i] = 1;
+    neighbours(i).forEach(function(j){ if (!used[j]) dfs(j, used, s); });
+    used[i] = 0;
+  }
+  for (var i=0;i<ls.length;i++) dfs(i, [], '');
+  return Object.keys(words);
+}
+function randomBoard(){
+  var ls=[], vowels=0;
+  for (var i=0;i<N*N;i++){ var ch = BAG[Math.floor(Math.random()*BAG.length)]; ls.push(ch); if ('AEIOU'.indexOf(ch)>=0) vowels++; }
+  var need = N===3 ? 3 : 5;
+  if (vowels < need || vowels > need+2) return null;
+  return ls;
+}
+function newBoard(){
+  var best=null, bestScore=-1, wantMin = N===3 ? 12 : 30;
+  for (var t=0;t<80;t++){
+    var ls = randomBoard(); if (!ls) { t--; continue; }
+    var ws = solve(ls), common = ws.filter(function(w){ return COMMON.has(w); });
+    var longOk = N===3 || common.some(function(w){ return w.length>=5; });
+    var score = common.length + (longOk ? 10 : 0);
+    if (score > bestScore){ best={ls:ls, ws:ws, common:common}; bestScore=score; }
+    if (common.length >= wantMin && longOk) break;
+  }
+  letters = best.ls; allWords = best.ws; goalWords = best.common;
+  found = []; path = [];
+  saveBoard();
+  draw();
+}
+function saveBoard(){ try{ localStorage.setItem('trail-board-'+N, JSON.stringify({letters:letters, found:found})); }catch(e){} }
+function loadBoard(){
+  try{
+    var b = JSON.parse(localStorage.getItem('trail-board-'+N));
+    if (b && b.letters && b.letters.length===N*N){
+      letters=b.letters; found=b.found||[]; path=[];
+      allWords = solve(letters); goalWords = allWords.filter(function(w){ return COMMON.has(w); });
+      draw(); return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+/* ---------- Drawing ---------- */
+var boardEl = document.getElementById('board');
+function fitTiles(){
+  var vw = Math.min(window.innerWidth, 520);
+  var t = Math.floor(Math.min(N===3 ? 100 : 82, (vw - 40 - (N-1)*8)/N));
+  document.documentElement.style.setProperty('--tile', t+'px');
+}
+function draw(){
+  fitTiles();
+  boardEl.innerHTML = '';
+  boardEl.style.gridTemplateColumns = 'repeat('+N+', var(--tile))';
+  letters.forEach(function(ch, i){
+    var b = document.createElement('button');
+    b.className='tile'; b.dataset.i=i; b.textContent = ch; b.setAttribute('aria-label', 'Letter '+ch);
+    boardEl.appendChild(b);
+  });
+  var svg = document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','trail'); svg.id='trailSvg';
+  boardEl.appendChild(svg);
+  document.querySelectorAll('.size').forEach(function(b){ b.setAttribute('aria-pressed', String(+b.dataset.n===N)); });
+  renderPath(); renderFound(); renderGoal();
+}
+function center(i){
+  var t = boardEl.children[i], br = boardEl.getBoundingClientRect(), r = t.getBoundingClientRect();
+  return [r.left - br.left + r.width/2, r.top - br.top + r.height/2];
+}
+function renderPath(){
+  for (var i=0;i<letters.length;i++){
+    var t = boardEl.children[i]; if (!t) continue;
+    var k = path.indexOf(i);
+    t.classList.toggle('on', k>=0); t.classList.toggle('last', k>=0 && k===path.length-1);
+  }
+  var svg = document.getElementById('trailSvg');
+  if (svg){
+    var pts = path.map(center).map(function(p){ return p[0]+','+p[1]; }).join(' ');
+    svg.innerHTML = path.length > 1 ? '<polyline points="'+pts+'" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>' : '';
+  }
+  var w = document.getElementById('word');
+  w.className='word';
+  if (path.length) w.textContent = path.map(function(i){ return letters[i]; }).join('');
+  else if (!found.length) w.innerHTML = '<span class="tip">'+(isTouch ? 'Slide your finger from letter to letter' : 'Drag or tap letters that touch')+'</span>';
+  else w.textContent = '';
+  document.getElementById('goBtn').disabled = path.length < MIN_LEN;
+  document.getElementById('clearBtn').disabled = !path.length;
+}
+function renderFound(){
+  var f = document.getElementById('found');
+  if (!found.length){ f.innerHTML = '<span class="empty">Your words will grow here 🌱</span>'; return; }
+  f.innerHTML = found.slice().reverse().map(function(w){ return '<span'+(COMMON.has(w)?'':' class="rare"')+'>'+w+'</span>'; }).join('');
+}
+function renderGoal(){
+  var g = GOALS[N], n = found.length, maxG = Math.min(g[2], goalWords.length);
+  var goals = g.map(function(x){ return Math.min(x, goalWords.length); });
+  document.getElementById('foundN').textContent = n;
+  document.getElementById('hidingN').textContent = 'of ' + goalWords.length;
+  var stars = goals.filter(function(x){ return n >= x; }).length;
+  var next = goals.filter(function(x){ return n < x; })[0];
+  document.getElementById('goalLbl').textContent = next ? (next - n) + ' more word' + (next-n===1?'':'s') + ' to ⭐ ' + (stars+1) : 'All 3 stars! You can keep going 🌟';
+  document.getElementById('fill').style.width = Math.min(100, n / maxG * 100) + '%';
+  var tr = document.getElementById('track');
+  tr.querySelectorAll('.mark').forEach(function(m){ m.remove(); });
+  goals.forEach(function(x, k){
+    var m = document.createElement('span'); m.className='mark'+(n>=x?' on':''); m.textContent='⭐';
+    m.style.left = Math.min(100, x / maxG * 100) + '%'; tr.appendChild(m);
+  });
+  return stars;
+}
+function refreshStarChip(){ document.getElementById('starChip').innerHTML = PW.stars(1,1,'#FFB300',18) + '<span>' + (PW.get('trail').stars||0) + '</span>'; }
+
+/* ---------- Touch + mouse ---------- */
+var isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+var dragging = false, moved = false, pendingRemove = false;
+function tileAt(x, y){
+  for (var i=0;i<letters.length;i++){
+    var r = boardEl.children[i].getBoundingClientRect();
+    var cx = r.left + r.width/2, cy = r.top + r.height/2;
+    // Only count the middle of a tile so diagonal slides don't clip a neighbour.
+    if (Math.abs(x-cx) < r.width*0.38 && Math.abs(y-cy) < r.height*0.38) return i;
+  }
+  return -1;
+}
+function canAdd(i){ return path.indexOf(i) < 0 && (!path.length || neighbours(path[path.length-1]).indexOf(i) >= 0); }
+function step(i){
+  if (i < 0) return;
+  if (path.length >= 2 && path[path.length-2] === i){ path.pop(); renderPath(); return; }   // slide back = undo
+  if (canAdd(i)){ path.push(i); renderPath(); }
+}
+boardEl.addEventListener('pointerdown', function(e){
+  var i = tileAt(e.clientX, e.clientY); if (i < 0) return;
+  e.preventDefault();
+  dragging = true; moved = false; pendingRemove = false;
+  if (path.length && path[path.length-1] === i) pendingRemove = true;   // tap the last letter again to take it back
+  else if (canAdd(i)) { path.push(i); renderPath(); }
+  else { path = [i]; renderPath(); }                                      // not touching: start a new word here
+  try { boardEl.setPointerCapture(e.pointerId); } catch(err){}
+});
+boardEl.addEventListener('pointermove', function(e){
+  if (!dragging) return;
+  var i = tileAt(e.clientX, e.clientY);
+  if (i >= 0 && i !== path[path.length-1]){ moved = true; step(i); }
+});
+boardEl.addEventListener('pointerup', function(){
+  if (!dragging) return;
+  dragging = false;
+  if (moved && path.length >= MIN_LEN) { check(); return; }
+  if (!moved && pendingRemove){ path.pop(); renderPath(); }
+});
+boardEl.addEventListener('pointercancel', function(){ dragging = false; });
+
+/* ---------- Checking words ---------- */
+function say(cls, text){ var w=document.getElementById('word'); w.className='word '+cls; w.textContent=text; }
+function check(){
+  var w = path.map(function(i){ return letters[i]; }).join('').toLowerCase();
+  path = []; renderPath();
+  if (w.length < MIN_LEN) return;
+  if (found.indexOf(w) >= 0){ say('meh', 'Already found ' + w.toUpperCase() + ' ✨'); return; }
+  if (!VALID.has(w)){
+    say('meh', w.toUpperCase() + '? Not a word yet');
+    var el = document.getElementById('word'); el.classList.add('shake');
+    return;
+  }
+  found.push(w); saveBoard();
+  var rare = !COMMON.has(w);
+  say('good', w.toUpperCase() + (rare ? ' 🦄 Rare word!' : ' ✅'));
+  PW.speak(w);
+  renderFound();
+  var stars = renderGoal();
+  var g = PW.update('trail', function(g){ g.stars = Math.max(g.stars||0, stars); g.words = (g.words||0) + 1; g.best = Math.max(g.best||0, found.length); });
+  refreshStarChip();
+  var goals = GOALS[N].map(function(x){ return Math.min(x, goalWords.length); });
+  if (goals.indexOf(found.length) >= 0) { confetti(); setTimeout(function(){ PW.speak('You earned a star!'); }, 700); }
+}
+function confetti(){
+  var bits=['⭐','🌹','❤️','✨','🌟'];
+  for (var i=0;i<18;i++){ var s=document.createElement('span'); s.className='confetti'; s.textContent=bits[i%bits.length];
+    s.style.left=(Math.random()*100)+'vw'; s.style.animationDelay=(Math.random()*.4)+'s'; document.body.appendChild(s);
+    setTimeout(function(el){ return function(){ el.remove(); }; }(s), 2200); }
+}
+function hint(){
+  var left = goalWords.filter(function(w){ return found.indexOf(w) < 0; }).sort(function(a,b){ return a.length-b.length; });
+  if (!left.length){ say('meh', 'You found every everyday word! 🌟'); return; }
+  var w = left[Math.floor(Math.random()*Math.min(5,left.length))];
+  var route = findRoute(w);
+  if (!route) return;
+  path = []; renderPath();
+  var show = route.slice(0, Math.max(1, Math.min(2, w.length-1)));
+  show.forEach(function(i){ var t = boardEl.children[i]; t.classList.remove('hint'); void t.offsetWidth; t.classList.add('hint'); });
+  say('meh', '💡 A ' + w.length + '-letter word starts with ' + w.slice(0, show.length).toUpperCase());
+}
+function findRoute(w){
+  w = w.toUpperCase();
+  function go(i, k, used){
+    if (letters[i] !== w[k]) return null;
+    if (k === w.length-1) return [i];
+    used[i]=1;
+    var ns = neighbours(i);
+    for (var n=0;n<ns.length;n++){ if (!used[ns[n]]){ var r = go(ns[n], k+1, used); if (r){ used[i]=0; return [i].concat(r); } } }
+    used[i]=0; return null;
+  }
+  for (var i=0;i<letters.length;i++){ var r = go(i, 0, []); if (r) return r; }
+  return null;
+}
+
+document.getElementById('goBtn').onclick = check;
+document.getElementById('clearBtn').onclick = function(){ path=[]; renderPath(); };
+document.getElementById('hintBtn').onclick = hint;
+document.getElementById('newBtn').onclick = function(){ newBoard(); };
+document.querySelectorAll('.size').forEach(function(b){
+  b.onclick = function(){ N = +b.dataset.n; try{ localStorage.setItem('trail-size', N); }catch(e){} if (!loadBoard()) newBoard(); };
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Enter' && path.length >= MIN_LEN) check();
+  if (e.key === 'Escape' || e.key === 'Backspace'){ path.pop(); renderPath(); }
+});
+window.addEventListener('resize', function(){ fitTiles(); renderPath(); });
+
+refreshStarChip();
+setTimeout(function(){ if (!loadBoard()) newBoard(); }, 30);
+</script>
+</body>
+</html>

@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>ReadCards 🟥</title>
+<title>ReadCards 🟥 · Pathwords</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -63,6 +68,7 @@
     display: inline-block;
   }
   .back-link:active { transform: scale(0.94); }
+  .back-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 0.95rem; }
 
   .rc-logo {
     font-family: 'Fredoka One', cursive;
@@ -669,13 +675,13 @@
     <div class="score-saved-msg" id="savedMsg"></div>
     <div class="lb-wrap" id="leaderboard"></div>
     <button class="btn modal-btn btn-play-again" onclick="playAgain()">🔄 Play Again</button>
-    <a href="index.html" class="btn-home-link">← Back to PathWords</a>
+    <a href="index.html" class="btn-home-link">← Back to all games</a>
   </div>
 </div>
 
 <!-- Top bar -->
 <div class="top-bar">
-  <a href="index.html" class="back-link">← PathWords</a>
+  <a href="index.html" class="back-link" aria-label="Back to all games">← All games</a>
   <div class="rc-logo">🟥 Read<span>Cards</span></div>
   <div class="top-bar-spacer"></div>
 </div>
@@ -735,6 +741,7 @@
   <div class="theme-row" id="themeRow"></div>
 </div>
 
+<script src="assets/pw.js"></script>
 <script>
 // ─── THEME + WORD DATA ────────────────────────────────────────────────────────
 
@@ -1419,6 +1426,11 @@ function endGame() {
   triggerConfetti();
 
   const pct = Math.round((wordsCorrect / WORDS_PER_ROUND) * 100);
+  if (window.PW) PW.update('readcards', g => {
+    g.bestPct = Math.max(g.bestPct || 0, pct);
+    g.rounds = (g.rounds || 0) + 1;
+    g.stars = Math.max(g.stars || 0, pct === 100 ? 3 : pct >= 70 ? 2 : 1);
+  });
   const DIFF_LABEL = { sprouting: '🥉 Rookie', growing: '🏅 All-Star', blooming: '🏆 Champion' };
   let grade;
   if      (pct === 100) grade = '🏆 Perfect!';

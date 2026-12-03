@@ -13,7 +13,7 @@ No ads. No accounts. Progress is saved only on the device.
 | ReadCards: spell the word on the card | `readcards.html` | Live |
 | CrossPaths: mini crosswords (Sprout 3×3, Bloom 4×4) | `crosspaths.html` | Live |
 | CheckList: name things in a group (6 lists, goals of 3/5/7) | `checklist.html` | Live |
-| Pathwords Trail: trace a word through the letters | | Coming soon |
+| Pathwords Trail: slide through touching letters (3×3 or 4×4) | `trail.html` | Live |
 | FourWords: change one letter at a time | | Coming soon |
 | Word Detective: find the missing letters | | Coming soon |
 | Butterfly Words: two halves make a word | | Coming soon (unlocks at 6 stars) |
@@ -35,3 +35,7 @@ Add a clue for any new word in `CLUES`. Bump `VERSION` in `sw.js` after any chan
 ## Adding a CheckList word
 
 Open `assets/checklist-words.js` and add a line like `'otter|🦦|sea otter'` to a category: the word, a picture, then other spellings. Plurals are accepted automatically.
+
+## Word list
+
+`assets/words-en.js` is a kid-safe word list (SCOWL size 35, Canadian + American spellings) built from open-source lists. Words marked `*` are everyday words used for goals and hints.

@@ -11,7 +11,7 @@
     { id: 'checklist',  name: 'CheckList',       blurb: 'Name things in a group',          url: 'checklist.html',              color: '#29A3E0', accent: '#D6EEFA', deep: '#0B5F87' },
     { id: 'trail',      name: 'Pathwords Trail', blurb: 'Trace a word through the letters', url: 'trail.html',             color: '#EF5350', accent: '#FDE0E0', deep: '#B71C1C' },
     { id: 'fourwords',  name: 'FourWords',       blurb: 'Change one letter at a time',     url: 'fourwords.html',              color: '#4CAF50', accent: '#D6EED7', deep: '#2E7D32' },
-    { id: 'detective',  name: 'Word Detective',  blurb: 'Find the missing letters',        url: null,              color: '#F5A623', accent: '#FCE7C4', deep: '#8A5700' },
+    { id: 'detective',  name: 'Word Detective',  blurb: 'Find the missing letters',        url: 'detective.html',              color: '#F5A623', accent: '#FCE7C4', deep: '#8A5700' },
     { id: 'butterfly',  name: 'Butterfly Words', blurb: 'Two halves make a word',          url: null,              color: '#E91E63', accent: '#FBDCE6', deep: '#AD1457', unlockStars: 6 }
   ];
 

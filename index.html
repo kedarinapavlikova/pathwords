@@ -110,7 +110,7 @@ footer{margin-top:auto;padding:8px 20px 22px;text-align:center;font-size:13px;co
     else if (!g.url) foot = '<span>Coming soon</span>';
     else foot = PW.stars(saved.stars || 0, 3, g.deep, 16);
     var pill = '';
-    if (g.url && !saved.lastPlayed && (g.id === 'crosspaths' || g.id === 'checklist' || g.id === 'trail' || g.id === 'fourwords')) pill = '<span class="pill" style="background:' + g.deep + '">New</span>';
+    if (g.url && !saved.lastPlayed && (g.id === 'crosspaths' || g.id === 'checklist' || g.id === 'trail' || g.id === 'fourwords' || g.id === 'detective')) pill = '<span class="pill" style="background:' + g.deep + '">New</span>';
     b.innerHTML =
       '<span class="ic" style="background:' + g.accent + '">' + PW.icon(g.id, g.deep, 34) + '</span>' +
       '<span><span class="nm" style="display:block">' + g.name + '</span><span class="bl" style="display:block">' + g.blurb + '</span></span>' +

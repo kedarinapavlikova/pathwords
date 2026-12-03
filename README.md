@@ -15,7 +15,7 @@ No ads. No accounts. Progress is saved only on the device.
 | CheckList: name things in a group (6 lists, goals of 3/5/7) | `checklist.html` | Live |
 | Pathwords Trail: slide through touching letters (3×3 or 4×4) | `trail.html` | Live |
 | FourWords: word ladders, change one letter at a time (24 Sprout + 24 Bloom) | `fourwords.html` | Live |
-| Word Detective: find the missing letters | | Coming soon |
+| Word Detective: picture clue, find the missing letters (3 levels) | `detective.html` | Live |
 | Butterfly Words: two halves make a word | | Coming soon (unlocks at 6 stars) |
 
 ## How it's built

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Butterfly Words · Pathwords</title>
+<meta name="theme-color" content="#FFF2F6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#E91E63;--p-deep:#AD1457;--p-soft:#FBDCE6;--bg:#FFF2F6;--ink:#2D2D2D;--muted:#5C564D;--ok:#2E7D32}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#F6E1E8}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
+.app{width:100%;max-width:520px;background:var(--bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:560px){.app{margin:24px 0;min-height:auto;border-radius:28px;box-shadow:0 8px 40px rgba(0,0,0,.10);overflow:hidden}}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--p-deep);outline-offset:2px}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.on{display:flex}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 8px}
+.round{width:48px;height:48px;border-radius:16px;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
+.round:active{transform:scale(.94)}
+.title{flex:1;text-align:center;min-width:0}
+.title h1{font-family:'Fraunces',Georgia,serif;font-size:23px;color:var(--p-deep);line-height:1.1}
+.title p{font-size:14px;color:var(--muted);margin-top:2px}
+.chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:16px;padding:0 12px;height:48px;font-weight:700;font-size:16px;color:#7A5A00;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.hero{margin:6px 16px 14px;padding:18px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 2px 12px rgba(173,20,87,.08)}
+.hero .em{font-size:28px;line-height:1.3;font-family:'Fraunces',Georgia,serif;font-weight:700;color:var(--p-deep)}
+.hero p{font-size:16px;color:var(--muted);line-height:1.45;margin-top:8px}
+.lvls{display:flex;flex-direction:column;gap:10px;padding:0 16px 24px}
+.lvl{border:none;border-radius:20px;background:#fff;min-height:84px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:0 2px 10px rgba(173,20,87,.08);text-align:left}
+.lvl:active{transform:scale(.98)}
+.lvl .em{font-size:36px}
+.lvl .nm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:20px}
+.lvl .ds{font-size:14px;color:var(--muted);margin-top:2px}
+.lvl .best{margin-left:auto;text-align:right;font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+
+.count{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--p-deep);text-align:center}
+.fly{display:flex;justify-content:center;align-items:center;gap:0;margin:18px auto 0;perspective:600px}
+.wing{width:140px;height:150px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 6px 18px rgba(173,20,87,.12)}
+.wing.l{border-radius:70px 14px 14px 80px;transform-origin:right center}
+.wing.r{border-radius:14px 70px 80px 14px;transform-origin:left center;background:var(--p-soft);border:3px dashed var(--p)}
+.wing.r.full{background:#fff;border:3px solid transparent}
+.wing .e{font-size:52px;line-height:1}
+.wing .w{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:1px}
+.wing .w.long{font-size:19px;letter-spacing:0}
+.wing.r .q{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:48px;color:var(--p)}
+.body{width:12px;height:120px;border-radius:999px;background:var(--p-deep);margin:0 -2px;position:relative;z-index:2}
+.body:before,.body:after{content:'';position:absolute;top:-16px;width:2px;height:20px;background:var(--p-deep);border-radius:2px}
+.body:before{left:2px;transform:rotate(-25deg)}.body:after{right:2px;transform:rotate(25deg)}
+.flap .wing.l{animation:flapL .5s ease 3}
+.flap .wing.r{animation:flapR .5s ease 3}
+@keyframes flapL{50%{transform:rotateY(55deg)}}
+@keyframes flapR{50%{transform:rotateY(-55deg)}}
+.result{min-height:64px;margin-top:14px;text-align:center}
+.result .big{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:32px;letter-spacing:2px;color:var(--p-deep);text-transform:uppercase}
+.result .sm{font-size:16px;font-weight:600;color:var(--muted)}
+.result .sm.good{color:var(--ok)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px 0}
+.choice{min-height:78px;border:none;border-radius:20px 40px 40px 20px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 3px 0 #F2C6D4,0 4px 10px rgba(173,20,87,.06);padding:8px}
+.choice:active{transform:translateY(2px)}
+.choice .e{font-size:34px}
+.choice .w{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;text-transform:uppercase;letter-spacing:.5px}
+.choice.no{background:#F3EEEE;opacity:.55;box-shadow:none}
+.choice.yes{background:var(--ok);color:#fff}
+.tools{display:flex;justify-content:center;gap:10px;padding:14px 14px 0}
+.tool{min-height:46px;padding:0 16px;border-radius:999px;border:none;background:#fff;font-weight:700;font-size:15px;color:var(--p-deep);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.nextb{display:none;margin:14px 16px 0;min-height:58px;border:none;border-radius:18px;background:var(--p-deep);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+.nextb.on{display:block}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .35s ease}
+.res{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 20px}
+.res .em{font-size:72px;line-height:1}
+.res h2{font-family:'Fraunces',Georgia,serif;font-size:30px;margin:10px 0 6px;color:var(--p-deep)}
+.res p{font-size:17px;color:var(--muted);line-height:1.45;max-width:320px}
+.res .pw-stars{display:inline-flex;gap:5px;margin:14px 0 6px}
+.made{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 18px}
+.made span{background:#fff;border-radius:999px;padding:7px 12px;font-weight:600;font-size:15px}
+.bigb{display:block;width:100%;max-width:340px;min-height:56px;border:none;border-radius:16px;background:var(--p-deep);color:#fff;font-weight:700;font-size:17px;cursor:pointer;margin-top:10px}
+.bigb.alt{background:#fff;color:var(--p-deep);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.confetti{position:fixed;top:-20px;font-size:22px;pointer-events:none;z-index:70;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (max-width:360px){.wing{width:124px;height:136px}.wing .e{font-size:44px}.wing .w{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="pick">
+    <div class="bar">
+      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <div class="title"><h1>Butterfly Words</h1><p>Two halves make a word</p></div>
+      <div class="chip" id="pickStars"></div>
+    </div>
+    <div class="hero"><div class="em">⭐ STAR + 🐟 FISH = STARFISH</div><p>Find the other wing! Join two little words to make one big word, and watch your butterfly fly.</p></div>
+    <div class="lvls" id="lvls"></div>
+  </section>
+
+  <section class="screen" id="play">
+    <div class="bar">
+      <button class="round" id="quit" aria-label="Back to levels"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="title"><h1 id="lvTitle">Butterfly Words</h1></div>
+      <div class="chip" id="score">🦋 0</div>
+    </div>
+    <div class="count" id="countLbl"></div>
+    <div class="fly" id="fly">
+      <div class="wing l" id="left"></div>
+      <div class="body" aria-hidden="true"></div>
+      <div class="wing r" id="right"><span class="q">?</span></div>
+    </div>
+    <div class="result" id="result" aria-live="polite"><div class="sm">Which wing makes a word?</div></div>
+    <div class="choices" id="choices"></div>
+    <div class="tools"><button class="tool" id="sayBtn">🔊 Read the words</button></div>
+    <button class="nextb" id="nextBtn">Next butterfly ➜</button>
+  </section>
+
+  <section class="screen" id="results">
+    <div class="bar">
+      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#AD1457" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <div class="title"><h1>Butterfly Words</h1></div>
+      <div style="width:48px"></div>
+    </div>
+    <div class="res">
+      <div class="em" id="resEm">🦋</div>
+      <h2 id="resTitle"></h2>
+      <p id="resBody"></p>
+      <div id="resStars"></div>
+      <div class="made" id="resWords"></div>
+      <button class="bigb" id="again">Play again</button>
+      <button class="bigb alt" id="toLevels">Pick a level</button>
+    </div>
+  </section>
+</div>
+
+<script src="assets/pw.js"></script>
+<script src="assets/words-en.js"></script>
+<script>
+/* Two halves: "first|emoji|second|emoji". Add a line to add a butterfly. */
+var PAIRS = [
+  'star|⭐|fish|🐟','rain|🌧️|bow|🎀','butter|🧈|fly|🪰','pan|🍳|cake|🎂','cup|☕|cake|🎂','crab|🦀|cake|🎂',
+  'foot|🦶|ball|⚽','snow|❄️|man|👨','fire|🔥|fly|🪰','pop|💥|corn|🌽','cow|🐄|boy|👦','bed|🛏️|room|🚪',
+  'rain|🌧️|coat|🧥','sun|☀️|glasses|🕶️','tooth|🦷|brush|🪥','hair|💇|brush|🪥','pine|🌲|apple|🍎','water|💧|melon|🍈',
+  'sea|🌊|shell|🐚','snow|❄️|ball|⚽','basket|🧺|ball|🏀','gold|🥇|fish|🐟','dog|🐶|house|🏠','bird|🐦|house|🏠',
+  'tree|🌳|house|🏠','light|💡|house|🏠','sand|🏖️|box|📦','mail|📬|box|📦','rain|🌧️|drop|💧','cat|🐱|fish|🐟',
+  'book|📖|worm|🪱','ear|👂|ring|💍','door|🚪|bell|🔔','egg|🥚|shell|🐚','moon|🌙|light|💡','hand|✋|bag|👜',
+  'lady|👩|bug|🐛','bull|🐂|frog|🐸','pea|🫛|nut|🥜','sea|🌊|horse|🐴','hot|🔥|dog|🐶','sun|☀️|flower|🌻',
+  'snow|❄️|flake|❄️','sun|☀️|shine|✨','jelly|🍇|fish|🐟','straw|🥤|berry|🍓','blue|🔵|berry|🫐','bath|🛁|tub|🛁',
+  'fish|🐟|bowl|🥣','star|⭐|light|💡','home|🏠|work|💼','rain|🌧️|forest|🌲','air|💨|plane|✈️','sail|⛵|boat|🚤',
+  'bee|🐝|hive|🍯','horse|🐴|shoe|👟','back|🔙|pack|🎒','sun|☀️|set|🌇','cook|👩‍🍳|book|📖','pig|🐷|tail|〰️'
+].map(function(s){ var p=s.split('|'); return {a:p[0], ae:p[1], b:p[2], be:p[3], word:p[0]+p[2]}; });
+var WORDS = {}; PAIRS.forEach(function(p){ WORDS[p.word]=1; });
+PW_WORDS.split(' ').forEach(function(t){ WORDS[t.charAt(0)==='*' ? t.slice(1) : t] = 1; });   // so a wrong wing never makes a real word
+var SECONDS = (function(){ var seen={}, out=[]; PAIRS.forEach(function(p){ if(!seen[p.b]){ seen[p.b]=1; out.push({w:p.b, e:p.be}); } }); return out; })();
+var LEVELS = [
+  {name:'Caterpillar', emoji:'🐛', desc:'Pictures and words, 3 wings to pick from', pics:true,  n:3},
+  {name:'Butterfly',   emoji:'🦋', desc:'Words only, 4 wings to pick from',         pics:false, n:4}
+];
+var ROUND = 8, PASS = 6;
+
+function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function show(id){ document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); }); window.scrollTo(0,0); }
+
+function renderLevels(){
+  var g = PW.get('butterfly');
+  document.getElementById('pickStars').innerHTML = PW.stars(1,1,'#FFB300',18) + '<span>' + (g.stars||0) + '</span>';
+  var box = document.getElementById('lvls'); box.innerHTML='';
+  LEVELS.forEach(function(L, i){
+    var best = (g.best && g.best[i]) || 0;
+    var b = document.createElement('button'); b.className='lvl';
+    b.innerHTML = '<span class="em" aria-hidden="true">'+L.emoji+'</span><span><span class="nm" style="display:block">'+L.name+'</span><span class="ds" style="display:block">'+L.desc+'</span></span>' +
+      '<span class="best">'+(best ? 'Best '+best+'/'+ROUND : '')+'</span>';
+    b.onclick = function(){ startRound(i); };
+    box.appendChild(b);
+  });
+}
+
+var lv=0, round=[], ri=0, score=0, results=[], R=null;
+function startRound(i){
+  lv = i;
+  // One butterfly per first-half word so a round doesn't repeat.
+  var used = {}, list = [];
+  shuffle(PAIRS.slice()).forEach(function(p){ if (!used[p.a] && !used[p.b] && list.length < ROUND){ used[p.a]=1; used[p.b]=1; list.push(p); } });
+  round = list; ri=0; score=0; results=[];
+  document.getElementById('lvTitle').textContent = LEVELS[i].emoji + ' ' + LEVELS[i].name;
+  show('play'); load();
+}
+function load(){
+  var L = LEVELS[lv]; R = round[ri]; R.missed = false; R.done = false;
+  document.getElementById('countLbl').textContent = 'Butterfly ' + (ri+1) + ' of ' + round.length;
+  document.getElementById('score').textContent = '🦋 ' + score;
+  document.getElementById('left').innerHTML = (L.pics ? '<span class="e" aria-hidden="true">'+R.ae+'</span>' : '') + '<span class="w'+(R.a.length>5?' long':'')+'">'+R.a+'</span>';
+  var r = document.getElementById('right'); r.className='wing r'; r.innerHTML='<span class="q">?</span>';
+  document.getElementById('fly').classList.remove('flap');
+  document.getElementById('result').innerHTML = '<div class="sm">Which wing makes a word?</div>';
+  document.getElementById('nextBtn').classList.remove('on');
+  // Wrong wings must not make a word with this first half.
+  var wrong = shuffle(SECONDS.filter(function(s){ return s.w !== R.b && !WORDS[R.a + s.w]; })).slice(0, L.n-1);
+  var opts = shuffle(wrong.concat([{w:R.b, e:R.be}]));
+  var box = document.getElementById('choices'); box.innerHTML='';
+  opts.forEach(function(o){
+    var b = document.createElement('button'); b.className='choice';
+    b.innerHTML = (L.pics ? '<span class="e" aria-hidden="true">'+o.e+'</span>' : '') + '<span class="w">'+o.w+'</span>';
+    b.setAttribute('aria-label', o.w);
+    b.onclick = function(){ pick(o, b); };
+    box.appendChild(b);
+  });
+}
+function pick(o, btn){
+  if (R.done) return;
+  if (o.w !== R.b){
+    R.missed = true; btn.classList.add('no'); btn.disabled = true;
+    var f = document.getElementById('fly'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+    document.getElementById('result').innerHTML = '<div class="sm">Hmm, not '+(R.a+o.w).toUpperCase()+'. Try another wing!</div>';
+    return;
+  }
+  R.done = true; results[ri] = !R.missed; if (!R.missed) score++;
+  btn.classList.add('yes');
+  document.querySelectorAll('.choice').forEach(function(b){ b.disabled = true; });
+  var r = document.getElementById('right'); r.className = 'wing r full';
+  r.innerHTML = (LEVELS[lv].pics ? '<span class="e" aria-hidden="true">'+R.be+'</span>' : '') + '<span class="w'+(R.b.length>5?' long':'')+'">'+R.b+'</span>';
+  var f = document.getElementById('fly'); f.classList.remove('flap'); void f.offsetWidth; f.classList.add('flap');
+  document.getElementById('result').innerHTML = '<div class="big">'+R.word+'</div><div class="sm good">'+(R.missed?'👍 You got it!':'🦋 First try!')+'</div>';
+  document.getElementById('score').textContent = '🦋 ' + score;
+  PW.speak(R.a + ' plus ' + R.b + ' makes ' + R.word);
+  var nb = document.getElementById('nextBtn'); nb.textContent = ri+1 < round.length ? 'Next butterfly ➜' : 'See my butterflies ➜'; nb.classList.add('on'); nb.focus();
+}
+function next(){ ri++; if (ri < round.length) load(); else finish(); }
+function finish(){
+  var pass = score >= PASS;
+  var g = PW.update('butterfly', function(g){
+    g.best = g.best || [0,0];
+    g.best[lv] = Math.max(g.best[lv]||0, score);
+    var s = 0;
+    if (g.best[0] >= PASS) s = 1;
+    if (g.best[0] >= ROUND) s = 2;
+    if (g.best[1] >= PASS) s = 3;
+    g.stars = Math.max(g.stars||0, s);
+  });
+  document.getElementById('resEm').textContent = pass ? '🦋' : '🐛';
+  document.getElementById('resTitle').textContent = pass ? 'Look at them fly!' : 'Nice flying!';
+  document.getElementById('resBody').textContent = 'You joined ' + score + ' of ' + round.length + ' butterflies on the first try.' + (pass ? '' : ' Get ' + PASS + ' for a star!');
+  document.getElementById('resStars').innerHTML = PW.stars(g.stars||0, 3, '#FFB300', 34);
+  document.getElementById('resWords').innerHTML = round.map(function(p, i){ return '<span>'+p.ae+p.be+' '+p.word+(results[i]?' ✓':'')+'</span>'; }).join('');
+  show('results');
+  if (pass){
+    var bits=['🦋','🌸','💗','✨','🦋'];
+    for (var i=0;i<18;i++){ var s=document.createElement('span'); s.className='confetti'; s.textContent=bits[i%bits.length];
+      s.style.left=(Math.random()*100)+'vw'; s.style.animationDelay=(Math.random()*.4)+'s'; document.body.appendChild(s);
+      setTimeout(function(el){ return function(){ el.remove(); }; }(s), 2200); }
+  }
+}
+document.getElementById('sayBtn').onclick = function(){
+  if (!R) return;
+  var opts = Array.prototype.map.call(document.querySelectorAll('.choice'), function(b){ return b.getAttribute('aria-label'); });
+  PW.speak(R.a + '. Which one goes with it? ' + opts.join(', '));
+};
+if (!PW.canSpeak()) document.getElementById('sayBtn').style.display='none';
+document.getElementById('nextBtn').onclick = next;
+document.getElementById('quit').onclick = function(){ renderLevels(); show('pick'); };
+document.getElementById('again').onclick = function(){ startRound(lv); };
+document.getElementById('toLevels').onclick = function(){ renderLevels(); show('pick'); };
+document.addEventListener('keydown', function(e){ if (e.key==='Enter' && document.getElementById('nextBtn').classList.contains('on')) next(); });
+renderLevels();
+</script>
+</body>
+</html>

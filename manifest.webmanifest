@@ -1,7 +1,7 @@
 {
   "name": "Pathwords: word games for kids",
   "short_name": "Pathwords",
-  "description": "Gentle word games for early and growing readers. No ads, no accounts.",
+  "description": "Gentle word games for early and growing readers. A jamjar project.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

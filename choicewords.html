@@ -4,27 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>ChoiceWords 🌹 · Pathwords</title>
-<meta name="theme-color" content="#FFF8F0">
+<meta name="theme-color" content="#F56B9C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/jamjar.css">
 <style>
   :root {
     --bg: #FFFFFF;
-    --cream: #FDFCF0;
-    --pollen: #FEF5C8;
-    --gold: #F4C430;
-    --gold-dark: #d4a820;
-    --sage: #A3B18A;
-    --sage-dark: #7a8c68;
-    --charcoal: #333333;
-    --pink: #F2C6C2;
-    --pink-dark: #e09a94;
-    --red: #e05555;
-    --placeholder: #bbbbbb;
-    --found-border: #e8e4cc;
+    --cream: #FFF2F8;
+    --pollen: #FFD6E8;
+    --gold: #F56B9C;
+    --gold-dark: #2A1033;
+    --sage: #7A4FD6;
+    --sage-dark: #2A1033;
+    --charcoal: #2A1033;
+    --pink: #FFD6E8;
+    --pink-dark: #2A1033;
+    --red: #B0245A;
+    --placeholder: #7E6B7B;
+    --found-border: #EADCE6;
+    --band: #F56B9C;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -33,7 +34,7 @@
 
   body {
     background: var(--bg);
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     color: var(--charcoal);
     min-height: 100vh;
     display: flex;
@@ -51,7 +52,7 @@
   }
 
   .logo {
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: clamp(1.8rem, 7vw, 2.6rem);
     color: var(--charcoal);
     letter-spacing: 1px;
@@ -182,7 +183,7 @@
   }
 
   .word-letter {
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: clamp(1.45rem, 5vw, 1.85rem);
     color: var(--charcoal);
     background: var(--pollen);
@@ -236,7 +237,7 @@
     background: var(--pollen);
     border: 3px solid var(--gold);
     border-radius: 50%;
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: clamp(1.4rem, 4.5vw, 1.8rem);
     color: var(--charcoal);
     cursor: pointer;
@@ -269,7 +270,7 @@
   .btn {
     border: none;
     border-radius: 30px;
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     font-weight: 900;
     font-size: 1rem;
     cursor: pointer;
@@ -377,7 +378,7 @@
     background: var(--cream);
     cursor: pointer;
     min-width: 58px;
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     transition: transform 0.12s;
     outline: none;
   }
@@ -427,7 +428,7 @@
     border: 2.5px solid var(--found-border);
     background: var(--cream);
     color: var(--charcoal);
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     font-size: 0.9rem;
     font-weight: 700;
     outline: none;
@@ -498,13 +499,13 @@
     text-align: center;
     z-index: 200;
     pointer-events: none;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    box-shadow: 0 0 0 2px var(--found-border);
     animation: toastPop 2.4s ease forwards;
   }
 
   .levelup-toast .toast-emoji { font-size: 2.4rem; display: block; margin-bottom: 6px; }
   .levelup-toast .toast-title {
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: 1.4rem;
     color: var(--charcoal);
     display: block;
@@ -549,7 +550,7 @@
   }
 
   .game-nav-active {
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: 1rem;
     color: var(--charcoal);
     letter-spacing: 0.5px;
@@ -562,7 +563,7 @@
     border: 2.5px solid #a01010;
     border-radius: 20px;
     padding: 6px 14px;
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     font-size: 0.85rem;
     font-weight: 800;
     text-decoration: none;
@@ -576,7 +577,7 @@
 
   .game-nav-link.hub-link {
     background: #ffffff;
-    color: #2D2D2D;
+    color: #2A1033;
     border: 2.5px solid var(--found-border);
     min-height: 44px;
     padding: 8px 16px;
@@ -607,6 +608,15 @@
     0%   { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
     100% { transform: translateY(90px) rotate(380deg) scale(0.2); opacity: 0; }
   }
+
+  /* jamjar: light-on-bright header band with a wave under it */
+  .game-nav { background: var(--band, var(--pollen)); border-bottom: none; }
+  .header { background: var(--band, var(--pollen)); width: 100%; max-width: none; margin-bottom: 26px; padding-bottom: 12px; }
+  .header:after { content:''; position:absolute; left:0; right:0; bottom:-18px; height:19px; background: var(--band, var(--pollen)); pointer-events:none;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V7Q105 19 90 9T60 9T30 9T0 7Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V7Q105 19 90 9T60 9T30 9T0 7Z'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+  .header .logo, .header .tagline, .game-nav-active { color: var(--charcoal); }
+  .logo span { font-style: italic; }
 </style>
 </head>
 <body>
@@ -903,11 +913,7 @@ const THEMES = {
   garden: {
     key: 'garden', emoji: '🌹', name: 'Garden',
     vars: {
-      '--bg':'#FFFFFF','--cream':'#FDFCF0','--pollen':'#FEF5C8',
-      '--gold':'#F4C430','--gold-dark':'#d4a820',
-      '--sage':'#A3B18A','--sage-dark':'#7a8c68',
-      '--charcoal':'#333333','--pink':'#F2C6C2','--pink-dark':'#e09a94',
-      '--red':'#e05555','--placeholder':'#bbbbbb','--found-border':'#e8e4cc',
+      '--bg':'#FFFFFF','--cream':'#FFF2F8','--pollen':'#FFD6E8','--gold':'#F56B9C','--gold-dark':'#2A1033','--sage':'#7A4FD6','--sage-dark':'#2A1033','--charcoal':'#2A1033','--pink':'#FFD6E8','--pink-dark':'#2A1033','--red':'#B0245A','--placeholder':'#7E6B7B','--found-border':'#EADCE6','--band':'#F56B9C',
     },
     levels: ['🌱 Seedling','🌸 Blooming','🌺 Flourishing','🌻 Garden Master'],
     logo: '🌹 Choice<span>Words</span>',
@@ -1257,6 +1263,7 @@ function applyTheme(key) {
 
   // Apply CSS variables
   const root = document.documentElement;
+  root.style.removeProperty('--band');
   Object.entries(theme.vars).forEach(([k, v]) => root.style.setProperty(k, v));
 
   // Update text content

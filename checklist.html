@@ -4,56 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CheckList · Pathwords</title>
-<meta name="theme-color" content="#EEF7FD">
+<meta name="theme-color" content="#2EC4C0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/jamjar.css">
 <style>
-:root{--b:#29A3E0;--b-deep:#0B5F87;--b-soft:#D6EEFA;--b-bg:#EEF7FD;--ink:#2D2D2D;--muted:#5C564D;--ok:#2E7D32;--ok-soft:#E3F3E4;--warn:#9A5B00;--warn-soft:#FFF1D6}
+:root{--band:var(--jj-tiffany);--band-ink:var(--jj-ink);--b:#2EC4C0;--b-deep:#2A1033;--b-soft:#D5F3F2;--b-bg:#FFF2F8;--ink:#2A1033;--muted:#6B5670;--ok:#0E7470;--ok-soft:#D5F3F2;--warn:#2A1033;--warn-soft:#FFF4C2}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:#E3EFF6}
-body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
+html,body{background:#FFFFFF}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
 .app{width:100%;max-width:520px;background:var(--b-bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-@media(min-width:560px){.app{margin:24px 0;min-height:auto;border-radius:28px;box-shadow:0 8px 40px rgba(0,0,0,.10);overflow:hidden}}
+@media(min-width:560px){.app{margin:24px 0;min-height:auto;border-radius:28px;box-shadow:0 0 0 2px var(--jj-line);overflow:hidden}}
 button,input{font-family:inherit;color:inherit}
 button:focus-visible,input:focus-visible{outline:3px solid var(--b-deep);outline-offset:2px}
 .screen{display:none;flex-direction:column;flex:1}
 .screen.on{display:flex}
 .bar{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 10px}
-.round{width:48px;height:48px;border-radius:16px;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
+.round{width:48px;height:48px;border-radius:16px;border:none;background:#fff;box-shadow:0 0 0 2px var(--jj-line);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
 .round:active{transform:scale(.94)}
 .title{flex:1;text-align:center;min-width:0}
-.title h1{font-family:'Fraunces',Georgia,serif;font-size:23px;color:var(--b-deep);line-height:1.1}
+.title h1{font-family:'Fraunces',Georgia,serif;font-size:23px;color:var(--b-deep);line-height:1.1;font-weight:900}
 .title p{font-size:14px;color:var(--muted);margin-top:2px}
-.chip{display:flex;align-items:center;justify-content:center;gap:5px;background:#fff;border-radius:16px;padding:0 12px;height:48px;min-width:48px;font-weight:700;font-size:16px;color:var(--b-deep);box-shadow:0 2px 8px rgba(0,0,0,.06);font-variant-numeric:tabular-nums}
+.chip{display:flex;align-items:center;justify-content:center;gap:5px;background:#fff;border-radius:16px;padding:0 12px;height:48px;min-width:48px;font-weight:700;font-size:16px;color:var(--b-deep);box-shadow:0 0 0 2px var(--jj-line);font-variant-numeric:tabular-nums}
 
 /* Picker */
 .sec{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--b-deep);padding:8px 18px 8px}
 .levels{display:flex;gap:8px;padding:0 16px 8px}
-.lv{flex:1;min-height:60px;border:none;border-radius:16px;background:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);line-height:1.2}
+.lv{flex:1;min-height:60px;border:none;border-radius:16px;background:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 0 0 2px var(--jj-line);line-height:1.2}
 .lv small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
 .lv[aria-pressed="true"]{background:var(--b-deep);color:#fff}
 .lv[aria-pressed="true"] small{color:rgba(255,255,255,.9)}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 20px}
-.cat{border:none;border-radius:20px;background:#fff;min-height:118px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;box-shadow:0 2px 10px rgba(11,95,135,.08);text-align:left}
+.cat{border:none;border-radius:20px;background:#fff;min-height:118px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:pointer;box-shadow:0 0 0 2px var(--jj-line);text-align:left}
 .cat:active{transform:scale(.97)}
 .cat .em{font-size:38px;line-height:1}
-.cat .nm{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:19px}
+.cat .nm{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:19px}
 .cat .dots{display:flex;gap:4px;font-size:12.5px;color:var(--muted);font-weight:600;align-items:center}
-.dot{width:10px;height:10px;border-radius:50%;background:#DCD6CC}
+.dot{width:10px;height:10px;border-radius:50%;background:#EADCE6}
 .dot.on{background:var(--ok)}
 
 /* Play */
-.prompt{margin:2px 14px 0;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 2px 12px rgba(11,95,135,.08)}
-.prompt .q{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px;line-height:1.2}
+.prompt{margin:2px 14px 0;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 0 0 2px var(--jj-line)}
+.prompt .q{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:21px;line-height:1.2}
 .boxes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.box{width:30px;height:30px;border-radius:9px;border:2.5px solid #C9DCE6;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;transition:background .15s ease,border-color .15s ease}
+.box{width:30px;height:30px;border-radius:9px;border:2.5px solid #EADCE6;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;transition:background .15s ease,border-color .15s ease}
 .box.on{background:var(--ok);border-color:var(--ok)}
 .box.bonus{background:#FFB300;border-color:#FFB300}
 .entry{display:flex;gap:8px;padding:12px 14px 0}
-.entry input{flex:1;min-width:0;height:58px;border-radius:16px;border:2.5px solid #C9DCE6;background:#fff;padding:0 16px;font-size:22px;font-weight:600;letter-spacing:.3px}
+.entry input{flex:1;min-width:0;height:58px;border-radius:16px;border:2.5px solid #EADCE6;background:#fff;padding:0 16px;font-size:22px;font-weight:600;letter-spacing:.3px}
 .entry input:focus{border-color:var(--b);outline:none}
 .entry button{min-width:80px;height:58px;border:none;border-radius:16px;background:var(--b-deep);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
 .entry button:active{transform:scale(.96)}
@@ -63,18 +63,18 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--b-deep);outline
 .fb.meant{background:var(--warn-soft);color:var(--warn)}
 .fb.no{background:#fff;color:var(--muted)}
 .row{display:flex;gap:8px;padding:8px 14px 0}
-.soft{flex:1;min-height:50px;border:none;border-radius:14px;background:#fff;font-weight:700;font-size:15.5px;color:var(--b-deep);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.soft{flex:1;min-height:50px;border:none;border-radius:14px;background:#fff;font-weight:700;font-size:15.5px;color:var(--b-deep);cursor:pointer;box-shadow:0 0 0 2px var(--jj-line)}
 .soft[aria-pressed="true"]{background:var(--b-soft)}
 .hints{display:none;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 14px 0}
 .hints.on{display:grid}
-.hint{border:none;background:#fff;border-radius:16px;aspect-ratio:1;font-size:34px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center}
+.hint{border:none;background:#fff;border-radius:16px;aspect-ratio:1;font-size:34px;cursor:pointer;box-shadow:0 0 0 2px var(--jj-line);display:flex;align-items:center;justify-content:center}
 .hint:active{transform:scale(.92)}
 .hnote{grid-column:1/-1;font-size:13.5px;color:var(--muted);text-align:center}
 .found{list-style:none;padding:12px 14px 0;display:flex;flex-direction:column;gap:6px}
 .found li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;font-size:18px;font-weight:600;animation:slide .25s ease}
 .found li .tick{width:26px;height:26px;border-radius:8px;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
 .found li .e{font-size:22px}
-.done{margin:16px 14px 0;min-height:58px;border:none;border-radius:18px;background:var(--b);color:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 4px 14px rgba(41,163,224,.35)}
+.done{margin:16px 14px 0;min-height:58px;border:none;border-radius:18px;background:var(--b);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 0 0 2px var(--jj-line)}
 .done:active{transform:scale(.97)}
 @keyframes slide{from{transform:translateY(-6px);opacity:0}to{transform:none;opacity:1}}
 @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -83,13 +83,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--b-deep);outline
 /* Results */
 .res{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 20px 10px}
 .res .em{font-size:64px;line-height:1;margin-top:8px}
-.res h2{font-family:'Fraunces',Georgia,serif;font-size:30px;margin:10px 0 6px;color:var(--b-deep)}
+.res h2{font-family:'Fraunces',Georgia,serif;font-size:30px;margin:10px 0 6px;color:var(--b-deep);font-weight:900}
 .res p{font-size:17px;color:var(--muted);line-height:1.45;max-width:320px}
 .res .pw-stars{display:inline-flex;gap:5px;margin:14px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 18px}
 .chips span{background:#fff;border-radius:999px;padding:8px 12px;font-weight:600;font-size:15px}
 .big{display:block;width:100%;max-width:340px;min-height:56px;border:none;border-radius:16px;background:var(--b-deep);color:#fff;font-weight:700;font-size:17px;cursor:pointer;margin-top:10px}
-.big.alt{background:#fff;color:var(--b-deep);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.big.alt{background:#fff;color:var(--b-deep);box-shadow:0 0 0 2px var(--jj-line)}
 .confetti{position:fixed;top:-20px;font-size:22px;pointer-events:none;z-index:70;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -100,7 +100,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--b-deep);outline
 
   <section class="screen on" id="pick">
     <div class="bar">
-      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5F87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1033" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
       <div class="title"><h1>CheckList</h1><p>How many can you name?</p></div>
       <div class="chip" id="pickStars"></div>
     </div>
@@ -116,7 +116,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--b-deep);outline
 
   <section class="screen" id="play">
     <div class="bar">
-      <button class="round" id="quit" aria-label="Back to lists"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5F87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="round" id="quit" aria-label="Back to lists"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1033" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <div class="title"><h1 id="catTitle"></h1><p id="lvTitle"></p></div>
       <div class="chip" id="timer" aria-label="Time">0:00</div>
     </div>
@@ -131,7 +131,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--b-deep);outline
     <div class="fb" id="fb" role="status" aria-live="polite"></div>
     <div class="row">
       <button class="soft" id="hintBtn" aria-pressed="false">💡 Picture hints</button>
-      <button class="soft" id="sayBtn">🔊 Read it</button>
+      <button class="soft" id="sayBtn">🔊 Hear the question</button>
     </div>
     <div class="hints" id="hints"></div>
     <ul class="found" id="found" aria-label="Your list"></ul>
@@ -140,7 +140,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--b-deep);outline
 
   <section class="screen" id="results">
     <div class="bar">
-      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5F87" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1033" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
       <div class="title"><h1>CheckList</h1></div>
       <div style="width:48px"></div>
     </div>

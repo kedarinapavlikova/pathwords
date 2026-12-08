@@ -1,0 +1,51 @@
+/* Pathwords: a jamjar project.
+   One shared look for the hub and every game, built from the jamjar design system:
+   bright colour on clean white, light-on-bright header bands, a wave under each band,
+   tamed Fraunces for headlines and Instrument Sans for everything else.
+   Fonts live with the app (no Google requests): good for privacy and offline play. SIL Open Font License. */
+
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-soft.woff2) format('woff2')}
+@font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/fraunces-soft-italic.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/instrumentsans.woff2) format('woff2')}
+
+:root{
+  /* jamjar palette */
+  --jj-bubblegum:#F56B9C; --jj-chartreuse:#E7FF73; --jj-tiffany:#2EC4C0;
+  --jj-violet:#7A4FD6; --jj-lavender:#C9A7EB; --jj-butter:#FFE680; --jj-blush:#FFD6E8;
+  --jj-blackberry:#2A1033;
+  /* grounds and text */
+  --jj-surface:#FFFFFF; --jj-tint:#FFF2F8; --jj-line:#EADCE6;
+  --jj-ink:#2A1033; --jj-muted:#6B5670; --jj-on-dark:#FFFFFF;
+  /* feedback: a deep tiffany that carries white text and reads as text on white */
+  --jj-ok:#0E7470; --jj-ok-soft:#D5F3F2;
+  --jj-star:#FFB300; --jj-star-ink:#6E4F00;
+  /* type */
+  --jj-display:'Fraunces',Georgia,serif;
+  --jj-text:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* default band (each page sets its own pair) */
+  --band:var(--jj-violet); --band-ink:var(--jj-on-dark);
+}
+
+html,body{background:var(--jj-surface)!important}
+body{font-family:var(--jj-text)!important;color:var(--jj-ink)}
+h1,h2,h3{font-family:var(--jj-display);font-weight:900;letter-spacing:-.02em}
+
+/* The app frame: flat, no soft drop shadows (jamjar guardrail) */
+@media(min-width:560px){.app{box-shadow:0 0 0 2px var(--jj-line)!important}}
+
+/* Light-on-bright header band with a wave under it */
+.bar{background:var(--band);position:relative;margin-bottom:26px;padding-bottom:12px!important}
+.bar:after{content:'';position:absolute;left:0;right:0;bottom:-18px;height:19px;background:var(--band);pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V7Q105 19 90 9T60 9T30 9T0 7Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V7Q105 19 90 9T60 9T30 9T0 7Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.bar .title h1{color:var(--band-ink)!important;font-weight:900;letter-spacing:-.02em}
+.bar .title p{color:var(--band-ink)!important;font-weight:600}
+.bar .round{background:var(--jj-surface)!important;box-shadow:none!important}
+.bar .round svg{stroke:var(--jj-ink)}
+.bar .chip,.bar .score{background:var(--jj-surface)!important;color:var(--jj-star-ink)!important;box-shadow:none!important}
+
+/* Endorsement line: "a jamjar project" */
+.jj-endorse{display:inline-flex;align-items:center;gap:6px;font:500 13px/18px var(--jj-text);color:var(--jj-muted)}
+.jj-endorse b{font-weight:700;color:var(--jj-ink)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

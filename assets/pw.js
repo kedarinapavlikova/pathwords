@@ -4,15 +4,16 @@
   'use strict';
 
   // ---------- Game catalog (the hub draws its cards from this) ----------
+  // jamjar colours: accent = the card's bright ground, deep = the icon and title colour on it, color = the icon on white.
   var GAMES = [
-    { id: 'garden',     name: 'ChoiceWords',     blurb: 'Make words from 9 garden letters', url: 'choicewords.html',    color: '#FF8A65', accent: '#FFE6DC', deep: '#C43E12' },
-    { id: 'readcards',  name: 'ReadCards',       blurb: 'Spell the word on the card',      url: 'readcards.html',  color: '#00BFA5', accent: '#D7F2EE', deep: '#00695C' },
-    { id: 'crosspaths', name: 'CrossPaths',      blurb: 'Fit the words together',          url: 'crosspaths.html', color: '#7C5CFF', accent: '#E6DFFF', deep: '#4527A0' },
-    { id: 'checklist',  name: 'CheckList',       blurb: 'Name things in a group',          url: 'checklist.html',              color: '#29A3E0', accent: '#D6EEFA', deep: '#0B5F87' },
-    { id: 'trail',      name: 'Pathwords Trail', blurb: 'Trace a word through the letters', url: 'trail.html',             color: '#EF5350', accent: '#FDE0E0', deep: '#B71C1C' },
-    { id: 'fourwords',  name: 'FourWords',       blurb: 'Change one letter at a time',     url: 'fourwords.html',              color: '#4CAF50', accent: '#D6EED7', deep: '#2E7D32' },
-    { id: 'detective',  name: 'Word Detective',  blurb: 'Find the missing letters',        url: 'detective.html',              color: '#F5A623', accent: '#FCE7C4', deep: '#8A5700' },
-    { id: 'butterfly',  name: 'Butterfly Words', blurb: 'Two halves make a word',          url: 'butterfly.html',              color: '#E91E63', accent: '#FBDCE6', deep: '#AD1457', unlockStars: 6 }
+    { id: 'garden',     name: 'ChoiceWords',     blurb: 'Make words from 9 garden letters', url: 'choicewords.html',    color: '#F56B9C', accent: '#F56B9C', deep: '#2A1033' },
+    { id: 'readcards',  name: 'ReadCards',       blurb: 'Spell the word on the card',      url: 'readcards.html',  color: '#2A1033', accent: '#FFE680', deep: '#2A1033' },
+    { id: 'crosspaths', name: 'CrossPaths',      blurb: 'Fit the words together',          url: 'crosspaths.html', color: '#7A4FD6', accent: '#7A4FD6', deep: '#FFFFFF' },
+    { id: 'checklist',  name: 'CheckList',       blurb: 'Name things in a group',          url: 'checklist.html',              color: '#0E7470', accent: '#2EC4C0', deep: '#2A1033' },
+    { id: 'trail',      name: 'Pathwords Trail', blurb: 'Trace a word through the letters', url: 'trail.html',             color: '#2A1033', accent: '#E7FF73', deep: '#2A1033' },
+    { id: 'fourwords',  name: 'FourWords',       blurb: 'Change one letter at a time',     url: 'fourwords.html',              color: '#7A4FD6', accent: '#C9A7EB', deep: '#2A1033' },
+    { id: 'detective',  name: 'Word Detective',  blurb: 'Find the missing letters',        url: 'detective.html',              color: '#2A1033', accent: '#2A1033', deep: '#FFE680' },
+    { id: 'butterfly',  name: 'Butterfly Words', blurb: 'Two halves make a word',          url: 'butterfly.html',              color: '#F56B9C', accent: '#FFD6E8', deep: '#2A1033', unlockStars: 6 }
   ];
 
   var ICONS = {
@@ -38,7 +39,7 @@
     for (var i = 0; i < total; i++) {
       var on = i < count;
       s += '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' + (on ? color : 'none') +
-        '" stroke="' + (on ? color : '#CFC9C0') + '" stroke-width="2" stroke-linejoin="round"><path d="' + STAR_PATH + '"/></svg>';
+        '" stroke="' + (on ? color : '#B9A9B6') + '" stroke-width="2" stroke-linejoin="round"><path d="' + STAR_PATH + '"/></svg>';
     }
     return '<span class="pw-stars" role="img" aria-label="' + count + ' of ' + total + ' stars">' + s + '</span>';
   }

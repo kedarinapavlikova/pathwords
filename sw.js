@@ -1,10 +1,10 @@
 /* Pathwords offline support.
    Pages and files are saved on the device so games open with no internet.
    Bump VERSION whenever files change so devices pick up the new copy. */
-const VERSION = 'pw-v7';
+const VERSION = 'pw-v8';
 const CORE = [
   './', './index.html', './choicewords.html', './readcards.html', './crosspaths.html', './checklist.html', './trail.html', './fourwords.html', './detective.html', './butterfly.html', './assets/words-en.js', './assets/checklist-words.js',
-  './assets/pw.js', './assets/fonts.css', './assets/fonts/dmsans.woff2', './assets/fonts/fraunces.woff2', './assets/fonts/nunito.woff2', './assets/fonts/fredokaone.woff2', './privacy.html', './manifest.webmanifest',
+  './assets/pw.js', './assets/jamjar.css', './assets/fonts/fraunces-soft.woff2', './assets/fonts/fraunces-soft-italic.woff2', './assets/fonts/instrumentsans.woff2', './assets/brand/jamjar-icon.svg', './assets/brand/jamjar-icon-dark.svg', './privacy.html', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 

@@ -4,36 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pathwords Trail · Pathwords</title>
-<meta name="theme-color" content="#FFF3F2">
+<meta name="theme-color" content="#E7FF73">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/jamjar.css">
 <style>
-:root{--r:#EF5350;--r-deep:#B71C1C;--r-soft:#FDE0E0;--bg:#FFF3F2;--ink:#2D2D2D;--muted:#5C564D;--ok:#2E7D32;--tile:84px}
+:root{--band:var(--jj-chartreuse);--band-ink:var(--jj-ink);--r:#2EC4C0;--r-deep:#2A1033;--r-soft:#F5FFC7;--bg:#FFF2F8;--ink:#2A1033;--muted:#6B5670;--ok:#0E7470;--tile:84px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:#F7E4E2}
-body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
+html,body{background:#FFFFFF}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
 .app{width:100%;max-width:520px;background:var(--bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
-@media(min-width:560px){.app{margin:24px 0;min-height:auto;border-radius:28px;box-shadow:0 8px 40px rgba(0,0,0,.10);overflow:hidden}}
+@media(min-width:560px){.app{margin:24px 0;min-height:auto;border-radius:28px;box-shadow:0 0 0 2px var(--jj-line);overflow:hidden}}
 button{font-family:inherit;color:inherit}
 button:focus-visible{outline:3px solid var(--r-deep);outline-offset:2px}
 .bar{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 8px}
-.round{width:48px;height:48px;border-radius:16px;border:none;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
+.round{width:48px;height:48px;border-radius:16px;border:none;background:#fff;box-shadow:0 0 0 2px var(--jj-line);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
 .round:active{transform:scale(.94)}
 .title{flex:1;text-align:center;min-width:0}
-.title h1{font-family:'Fraunces',Georgia,serif;font-size:23px;color:var(--r-deep);line-height:1.1}
+.title h1{font-family:'Fraunces',Georgia,serif;font-size:23px;color:var(--r-deep);line-height:1.1;font-weight:900}
 .title p{font-size:14px;color:var(--muted);margin-top:2px}
-.chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:16px;padding:0 12px;height:48px;font-weight:700;font-size:16px;color:#7A5A00;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:16px;padding:0 12px;height:48px;font-weight:700;font-size:16px;color:#6E4F00;box-shadow:0 0 0 2px var(--jj-line)}
 
 .sizes{display:flex;gap:8px;padding:2px 14px 0}
-.size{flex:1;min-height:46px;border:none;border-radius:14px;background:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.size{flex:1;min-height:46px;border:none;border-radius:14px;background:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 0 2px var(--jj-line)}
 .size[aria-pressed="true"]{background:var(--r-deep);color:#fff}
 
-.goal{margin:10px 14px 0;padding:10px 14px;background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(183,28,28,.07);display:flex;align-items:center;gap:12px}
-.goal .num{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:26px;color:var(--r-deep);min-width:54px;text-align:center;line-height:1}
-.goal .num small{display:block;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:3px}
+.goal{margin:10px 14px 0;padding:10px 14px;background:#fff;border-radius:18px;box-shadow:0 0 0 2px var(--jj-line);display:flex;align-items:center;gap:12px}
+.goal .num{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:26px;color:var(--r-deep);min-width:54px;text-align:center;line-height:1}
+.goal .num small{display:block;font-family:'Instrument Sans',sans-serif;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:3px}
 .goal .mid{flex:1;min-width:0}
 .goal .lbl{font-size:14px;color:var(--muted);font-weight:600}
 .track{height:12px;border-radius:999px;background:var(--r-soft);margin-top:6px;position:relative;overflow:visible}
@@ -41,8 +41,8 @@ button:focus-visible{outline:3px solid var(--r-deep);outline-offset:2px}
 .mark{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:16px;line-height:1;filter:grayscale(1);opacity:.5}
 .mark.on{filter:none;opacity:1}
 
-.word{height:60px;margin:10px 14px 0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:34px;letter-spacing:3px;color:var(--r-deep)}
-.word .tip{font-family:'DM Sans',sans-serif;font-weight:600;font-size:16px;letter-spacing:0;color:var(--muted)}
+.word{height:60px;margin:10px 14px 0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:34px;letter-spacing:3px;color:var(--r-deep)}
+.word .tip{font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:16px;letter-spacing:0;color:var(--muted)}
 .word.good{color:var(--ok)}
 .word.meh{color:var(--muted)}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -50,21 +50,21 @@ button:focus-visible{outline:3px solid var(--r-deep);outline-offset:2px}
 
 .board-wrap{display:flex;justify-content:center;padding:6px 0 4px}
 .board{position:relative;display:grid;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
-.tile{width:var(--tile);height:var(--tile);border-radius:20px;background:#fff;border:none;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:calc(var(--tile)*.46);color:var(--ink);box-shadow:0 3px 0 #F2C9C6,0 4px 10px rgba(183,28,28,.08);cursor:pointer;position:relative;z-index:1;transition:transform .08s ease,background .1s ease}
-.tile.on{background:var(--r);color:#fff;box-shadow:0 3px 0 var(--r-deep);transform:scale(1.04)}
+.tile{width:var(--tile);height:var(--tile);border-radius:20px;background:#fff;border:none;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:calc(var(--tile)*.46);color:var(--ink);box-shadow:0 3px 0 #EADCE6;cursor:pointer;position:relative;z-index:1;transition:transform .08s ease,background .1s ease}
+.tile.on{background:var(--r);color:var(--r-deep);box-shadow:0 3px 0 var(--r-deep);transform:scale(1.04)}
 .tile.last{background:var(--r-deep)}
 .tile.hint{animation:glow 1s ease 3}
-@keyframes glow{50%{background:#FFE082;transform:scale(1.08)}}
+@keyframes glow{50%{background:#FFE680;transform:scale(1.08)}}
 svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
 .acts{display:flex;gap:8px;padding:10px 14px 0}
-.act{flex:1;min-height:52px;border:none;border-radius:16px;background:#fff;font-weight:700;font-size:15.5px;color:var(--r-deep);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.act{flex:1;min-height:52px;border:none;border-radius:16px;background:#fff;font-weight:700;font-size:15.5px;color:var(--r-deep);cursor:pointer;box-shadow:0 0 0 2px var(--jj-line)}
 .act.main{background:var(--r-deep);color:#fff}
 .act:disabled{opacity:.45}
 .act:active{transform:scale(.96)}
 .found{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 0}
 .found span{background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:15px;text-transform:lowercase;animation:pop .3s ease}
-.found span.rare{background:#FFF1C9}
+.found span.rare{background:#FFF7CC}
 .found .empty{background:none;color:var(--muted);font-weight:500;padding:4px 2px}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
 .howto{font-size:14px;color:var(--muted);text-align:center;padding:2px 20px 0}
@@ -77,7 +77,7 @@ svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z
 <body>
 <div class="app">
   <div class="bar">
-    <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B71C1C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+    <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1033" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
     <div class="title"><h1>Pathwords Trail</h1><p>Slide through letters to make words</p></div>
     <div class="chip" id="starChip"></div>
   </div>

@@ -4,27 +4,28 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>ReadCards 🟥 · Pathwords</title>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFE680">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/jamjar.css">
 <style>
   :root {
     --bg: #FFFFFF;
-    --cream: #F4F6F9;
-    --pollen: #FFF9DB;
-    --gold: #F5C800;        /* yellow card 🟨 */
-    --gold-dark: #C9A500;
-    --sage: #1DB954;        /* goal green ⚽ */
-    --sage-dark: #138A3A;
-    --charcoal: #0D1B2A;    /* scoreboard navy */
-    --pink: #FDECEA;
-    --pink-dark: #D93025;   /* red card 🟥 */
-    --red: #D93025;
-    --placeholder: #A8B2BD;
-    --found-border: #DDE3EA;
+    --cream: #FFF2F8;
+    --pollen: #FFF4C2;
+    --gold: #FFE680;
+    --gold-dark: #2A1033;
+    --sage: #7A4FD6;
+    --sage-dark: #2A1033;
+    --charcoal: #2A1033;
+    --pink: #FFD6E8;
+    --pink-dark: #B0245A;
+    --red: #B0245A;
+    --placeholder: #7E6B7B;
+    --found-border: #EADCE6;
+    --band: #FFE680;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -32,7 +33,7 @@
 
   body {
     background: var(--bg);
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     color: var(--charcoal);
     min-height: 100vh;
     display: flex;
@@ -58,7 +59,7 @@
     border: 2px solid var(--found-border);
     border-radius: 20px;
     padding: 7px 14px;
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     font-size: 0.85rem;
     font-weight: 800;
     color: var(--sage-dark);
@@ -71,7 +72,7 @@
   .back-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 0.95rem; }
 
   .rc-logo {
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: clamp(1.5rem, 6vw, 2rem);
     color: var(--charcoal);
     line-height: 1;
@@ -138,7 +139,7 @@
     border-radius: 30px;
     border: 2.5px solid var(--found-border);
     background: var(--cream);
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     font-size: 0.85rem;
     font-weight: 800;
     color: var(--sage-dark);
@@ -167,7 +168,7 @@
     border-radius: 28px;
     padding: clamp(16px, 4vw, 24px) clamp(24px, 8vw, 48px);
     text-align: center;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+    box-shadow: 0 0 0 2px var(--found-border);
     min-width: 180px;
     max-width: 460px;
     width: 96vw;
@@ -194,7 +195,7 @@
   }
 
   .word-hint {
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: clamp(1.1rem, 4.5vw, 1.5rem);
     color: var(--placeholder);
     letter-spacing: 7px;
@@ -244,7 +245,7 @@
     border-radius: 10px;
     border: 2.5px solid var(--found-border);
     background: var(--cream);
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     color: var(--charcoal);
   }
 
@@ -304,7 +305,7 @@
     background: var(--pollen);
     border: 2px solid var(--gold);
     border-radius: 8px;
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: clamp(0.78rem, 2.7vw, 1rem);
     color: var(--charcoal);
     cursor: pointer;
@@ -345,7 +346,7 @@
   .btn {
     border: none;
     border-radius: 30px;
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--jj-text);
     font-weight: 900;
     font-size: 1rem;
     cursor: pointer;
@@ -416,12 +417,12 @@
     text-align: center;
     z-index: 200;
     pointer-events: none;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    box-shadow: 0 0 0 2px var(--found-border);
     animation: toastPop 2s ease forwards;
   }
 
   .toast-emoji  { font-size: 2rem; display: block; margin-bottom: 4px; }
-  .toast-text   { font-family: 'Fredoka One', cursive; font-size: 1.25rem; color: var(--charcoal); display: block; }
+  .toast-text   { font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em; font-size: 1.25rem; color: var(--charcoal); display: block; }
   .toast-sub    { font-size: 0.82rem; font-weight: 800; color: var(--sage-dark); display: block; margin-top: 2px; }
 
   @keyframes toastPop {
@@ -457,7 +458,7 @@
   }
 
   .modal-title {
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: clamp(1.5rem, 6vw, 2rem);
     color: var(--charcoal);
     margin-bottom: 14px;
@@ -482,7 +483,7 @@
   }
 
   .stat-num {
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: 1.4rem;
     color: var(--charcoal);
   }
@@ -517,7 +518,7 @@
     border: 3px solid var(--gold);
     border-radius: 12px;
     background: var(--pollen);
-    font-family: 'Fredoka One', cursive;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
     font-size: 1.5rem;
     text-align: center;
     text-transform: uppercase;
@@ -621,7 +622,7 @@
     font-weight: 800;
   }
 
-  .lb-initials { font-family: 'Fredoka One', cursive; font-size: 1rem; flex: 1; }
+  .lb-initials { font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em; font-size: 1rem; flex: 1; }
   .lb-pts { color: var(--sage-dark); }
   .lb-correct { color: var(--gold-dark); margin-left: auto; font-size: 0.8rem; }
   .lb-empty { font-size: 0.82rem; color: var(--placeholder); font-weight: 700; text-align: center; padding: 8px 0; }
@@ -652,6 +653,17 @@
     flex-wrap: wrap;
     justify-content: center;
   }
+
+  /* jamjar: light-on-bright header band with a wave under it */
+  .top-bar { background: var(--band, var(--pollen)); max-width: none; position: relative; margin-bottom: 24px;
+    padding: calc(14px + env(safe-area-inset-top)) max(16px, calc(50% - 244px)) 12px; }
+  .top-bar:after { content:''; position:absolute; left:0; right:0; bottom:-18px; height:19px; background: var(--band, var(--pollen)); pointer-events:none;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V7Q105 19 90 9T60 9T30 9T0 7Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V7Q105 19 90 9T60 9T30 9T0 7Z'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+  .top-bar .back-link { background: #fff; }
+  .rc-logo span { font-style: italic; }
+  .rc-logo { white-space: nowrap; }
+  .top-bar-spacer { width: 0; }
 </style>
 </head>
 <body>
@@ -813,12 +825,7 @@ const THEMES = {
       { min: 300, name: '🏆 Champion' },
     ],
     vars: {
-      '--bg':'#FFFFFF','--cream':'#F4F6F9','--pollen':'#FFF9DB',
-      '--gold':'#F5C800','--gold-dark':'#C9A500',
-      '--sage':'#1DB954','--sage-dark':'#138A3A',
-      '--charcoal':'#0D1B2A',
-      '--pink':'#FDECEA','--pink-dark':'#D93025','--red':'#D93025',
-      '--placeholder':'#A8B2BD','--found-border':'#DDE3EA',
+      '--bg':'#FFFFFF','--cream':'#FFF2F8','--pollen':'#FFF4C2','--gold':'#FFE680','--gold-dark':'#2A1033','--sage':'#7A4FD6','--sage-dark':'#2A1033','--charcoal':'#2A1033','--pink':'#FFD6E8','--pink-dark':'#B0245A','--red':'#B0245A','--placeholder':'#7E6B7B','--found-border':'#EADCE6','--band':'#FFE680',
     },
   },
   hockey: {
@@ -1440,7 +1447,7 @@ function endGame() {
   else                  grade = '📖 Keep reading!';
 
   document.getElementById('modalScore').innerHTML = `
-    <div style="font-family:'Fredoka One',cursive;font-size:1.1rem;color:var(--sage-dark);margin-bottom:12px;">${grade}</div>
+    <div style="font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;font-size:1.1rem;color:var(--sage-dark);margin-bottom:12px;">${grade}</div>
     <div class="stat-grid">
       <div class="stat">
         <span class="stat-num">${wordsCorrect}/${WORDS_PER_ROUND}</span>
@@ -1536,6 +1543,7 @@ function applyTheme(id) {
 
   // Apply CSS variables to :root
   const root = document.documentElement;
+  root.style.removeProperty('--band');
   Object.entries(theme.vars).forEach(([k, v]) => root.style.setProperty(k, v));
   root.style.colorScheme = theme.isDark ? 'dark' : 'light';
 

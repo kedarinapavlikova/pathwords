@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ChoiceWords 🌹 · Pathwords</title>
+<meta name="theme-color" content="#F56B9C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="assets/jamjar.css">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --cream: #FFF2F8;
+    --pollen: #FFD6E8;
+    --gold: #F56B9C;
+    --gold-dark: #2A1033;
+    --sage: #7A4FD6;
+    --sage-dark: #2A1033;
+    --charcoal: #2A1033;
+    --pink: #FFD6E8;
+    --pink-dark: #2A1033;
+    --red: #B0245A;
+    --placeholder: #7E6B7B;
+    --found-border: #EADCE6;
+    --band: #F56B9C;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { background: var(--bg); color-scheme: light only !important; }
+
+  body {
+    background: var(--bg);
+    font-family: var(--jj-text);
+    color: var(--charcoal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .header {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 22px 20px 6px;
+  }
+
+  .logo {
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    color: var(--charcoal);
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .logo span { color: var(--pink-dark); }
+
+  .tagline {
+    font-size: 0.88rem;
+    color: var(--sage-dark);
+    font-weight: 700;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .score-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 20px 4px;
+    flex-wrap: wrap;
+  }
+
+  .score-pill {
+    background: var(--pollen);
+    border: 2.5px solid var(--gold);
+    border-radius: 30px;
+    padding: 5px 16px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--charcoal);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .score-pill .label {
+    font-weight: 700;
+    color: var(--sage-dark);
+    font-size: 0.8rem;
+  }
+
+  .found-section {
+    width: 100%; max-width: 520px;
+    padding: 0 16px;
+    margin: 4px 0;
+  }
+
+  .found-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--sage-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+
+  .found-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 34px;
+    background: var(--cream);
+    border-radius: 14px;
+    border: 2px solid var(--found-border);
+    padding: 7px 10px;
+  }
+
+  .word-chip {
+    background: var(--sage);
+    color: white;
+    border-radius: 20px;
+    padding: 3px 11px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    animation: popIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .builder-section {
+    width: 100%; max-width: 520px;
+    padding: 0 16px;
+    margin: 8px 0 3px;
+  }
+
+  .word-display {
+    background: var(--cream);
+    border: 3px solid var(--gold);
+    border-radius: 18px;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .word-display.shake {
+    animation: shake 0.4s ease;
+    border-color: var(--red);
+  }
+
+  .word-display.glow {
+    animation: glow 0.5s ease;
+    border-color: var(--sage);
+  }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+
+  @keyframes glow {
+    0%   { box-shadow: 0 0 0 0 rgba(163,177,138,0.7); }
+    50%  { box-shadow: 0 0 0 14px rgba(163,177,138,0); }
+    100% { box-shadow: none; }
+  }
+
+  .word-letter {
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
+    font-size: clamp(1.45rem, 5vw, 1.85rem);
+    color: var(--charcoal);
+    background: var(--pollen);
+    border-radius: 9px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: letterAppear 0.15s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes letterAppear {
+    from { transform: scale(0) translateY(8px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  .placeholder-text {
+    font-size: 0.92rem;
+    color: var(--placeholder);
+    font-weight: 700;
+  }
+
+  .feedback {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+
+  .feedback.good { color: var(--sage-dark); }
+  .feedback.bad  { color: var(--red); }
+  .feedback.dup  { color: var(--gold-dark); }
+
+  .hex-section {
+    margin: 8px 0 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hex-row { display: flex; gap: 9px; }
+
+  .hex-btn {
+    width: clamp(64px, 16vw, 80px);
+    height: clamp(64px, 16vw, 80px);
+    background: var(--pollen);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
+    font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+    color: var(--charcoal);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s, background 0.12s, box-shadow 0.12s;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.10);
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
+  }
+
+  .hex-btn:active, .hex-btn.pressed {
+    transform: scale(0.88) translateY(2px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.10);
+    background: var(--gold);
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin: 12px auto 6px;
+    justify-content: center;
+    padding: 0 16px;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 30px;
+    font-family: var(--jj-text);
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 10px 20px;
+    transition: transform 0.12s, box-shadow 0.12s;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    outline: none;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+  }
+
+  .btn-delete {
+    background: var(--pink);
+    color: var(--charcoal);
+    border: 2.5px solid var(--pink-dark);
+    font-size: 1.25rem;
+    padding: 10px 16px;
+    flex: 1;
+  }
+
+  .btn-clear {
+    background: var(--cream);
+    color: var(--charcoal);
+    border: 2.5px solid var(--found-border);
+    padding: 10px 16px;
+    flex: 1;
+  }
+
+  .btn-submit {
+    background: var(--sage);
+    color: white;
+    border: 2.5px solid var(--sage-dark);
+    font-size: 0.98rem;
+    padding: 10px 16px;
+    flex: 2;
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  .btn-share {
+    background: var(--pink);
+    color: var(--charcoal);
+    border: 2.5px solid var(--pink-dark);
+    font-size: 0.95rem;
+    padding: 10px 28px;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .btn-new {
+    background: var(--gold);
+    color: var(--charcoal);
+    border: 2.5px solid var(--gold-dark);
+    font-size: 0.9rem;
+    padding: 8px 20px;
+  }
+
+  .progress-section {
+    text-align: center;
+    margin: 4px 0 0;
+    min-height: 28px;
+  }
+
+  .progress-flowers { font-size: 1.15rem; letter-spacing: 3px; }
+
+  /* ── Theme picker ───────────────────────────── */
+  .theme-section {
+    width: 100%; max-width: 520px;
+    padding: 24px 16px 0;
+    margin-top: 20px;
+    border-top: 2px dashed var(--found-border);
+  }
+
+  .theme-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--sage-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .theme-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .theme-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 2px solid var(--found-border);
+    background: var(--cream);
+    cursor: pointer;
+    min-width: 58px;
+    font-family: var(--jj-text);
+    transition: transform 0.12s;
+    outline: none;
+  }
+
+  .theme-btn:active { transform: scale(0.92); }
+
+  .theme-btn.active {
+    border: 2.5px solid var(--gold-dark);
+    background: var(--pollen);
+  }
+
+  .theme-emoji { font-size: 1.3rem; }
+
+  .theme-name {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: var(--sage-dark);
+  }
+
+  /* ── AI Theme Generator ─────────────────────── */
+  .ai-theme-section {
+    width: 100%; max-width: 520px;
+    padding: 10px 16px 0;
+    margin-top: 20px;
+  }
+
+  .ai-theme-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--sage-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  .ai-theme-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .ai-theme-input {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 30px;
+    border: 2.5px solid var(--found-border);
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: var(--jj-text);
+    font-size: 0.9rem;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .ai-theme-input:focus {
+    border-color: var(--gold);
+  }
+
+  .ai-theme-input::placeholder {
+    color: var(--placeholder);
+  }
+
+  .btn-ai {
+    background: var(--gold);
+    color: var(--charcoal);
+    border: 2.5px solid var(--gold-dark);
+    white-space: nowrap;
+    padding: 10px 16px;
+    font-size: 0.88rem;
+  }
+
+  .btn-ai:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ai-status {
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--sage-dark);
+    min-height: 22px;
+    margin-top: 6px;
+  }
+
+  .coming-soon-pill {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--pink-dark);
+    border: 1.5px solid var(--pink-dark);
+    border-radius: 20px;
+    font-size: 0.62rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    margin-left: 6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+
+  .ai-theme-section.disabled-section {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* ── Level-up toast ─────────────────────────── */
+  .levelup-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background: var(--pollen);
+    border: 3px solid var(--gold);
+    border-radius: 24px;
+    padding: 22px 36px;
+    text-align: center;
+    z-index: 200;
+    pointer-events: none;
+    box-shadow: 0 0 0 2px var(--found-border);
+    animation: toastPop 2.4s ease forwards;
+  }
+
+  .levelup-toast .toast-emoji { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+  .levelup-toast .toast-title {
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
+    font-size: 1.4rem;
+    color: var(--charcoal);
+    display: block;
+  }
+  .levelup-toast .toast-sub {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--sage-dark);
+    display: block;
+    margin-top: 3px;
+  }
+
+  @keyframes toastPop {
+    0%   { opacity: 0; transform: translate(-50%, -50%) scale(0.7); }
+    15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    25%  { transform: translate(-50%, -50%) scale(1); }
+    75%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  }
+
+  /* ── Confetti ───────────────────────────────── */
+  /* ── Game nav bar ───────────────────────────── */
+  .game-nav {
+    width: 100%;
+    background: var(--cream);
+    border-bottom: 2px solid var(--found-border);
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .game-nav-inner {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+  }
+
+  .game-nav-active {
+    font-family: var(--jj-display); font-weight: 900; letter-spacing: -0.02em;
+    font-size: 1rem;
+    color: var(--charcoal);
+    letter-spacing: 0.5px;
+  }
+
+  /* ReadCards button — hardcoded sporty, never theme-shifted */
+  .game-nav-link {
+    background: #D93025;
+    color: #ffffff;
+    border: 2.5px solid #a01010;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: var(--jj-text);
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+
+  .game-nav-link.hub-link {
+    background: #ffffff;
+    color: #2A1033;
+    border: 2.5px solid var(--found-border);
+    min-height: 44px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .game-nav-link:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.15);
+  }
+
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 100;
+    contain: strict;
+    will-change: contents;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    animation: confettiFall 1.3s ease-out forwards;
+    will-change: transform, opacity;
+  }
+
+  @keyframes confettiFall {
+    0%   { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(90px) rotate(380deg) scale(0.2); opacity: 0; }
+  }
+
+  /* jamjar: light-on-bright header band with a wave under it */
+  .game-nav { background: var(--band, var(--pollen)); border-bottom: none; }
+  .header { background: var(--band, var(--pollen)); width: 100%; max-width: none; margin-bottom: 26px; padding-bottom: 12px; }
+  .header:after { content:''; position:absolute; left:0; right:0; bottom:-18px; height:19px; background: var(--band, var(--pollen)); pointer-events:none;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V7Q105 19 90 9T60 9T30 9T0 7Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 19' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V7Q105 19 90 9T60 9T30 9T0 7Z'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+  .header .logo, .header .tagline, .game-nav-active { color: var(--charcoal); }
+  .logo span { font-style: italic; }
+</style>
+</head>
+<body>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<nav class="game-nav">
+  <div class="game-nav-inner">
+    <a href="index.html" class="game-nav-link hub-link" aria-label="Back to all games">← All games</a>
+    <span class="game-nav-active" id="navLogoEl">🌹 ChoiceWords</span>
+  </div>
+</nav>
+
+<div class="header">
+  <div class="logo" id="logoEl">🌹 Choice<span>Words</span></div>
+  <div class="tagline" id="taglineEl">🌿 Wander the garden · Find words · Bloom! 🌸</div>
+</div>
+
+<div class="score-bar">
+  <div class="score-pill"><span class="label">Words</span><span id="wordCount">0</span></div>
+  <div class="score-pill"><span class="label">Points</span><span id="scoreCount">0</span></div>
+  <div class="score-pill" id="levelPill"><span class="label">Level</span><span id="levelName">🌱 Seedling</span></div>
+  <button class="btn btn-new" id="newGameBtn" onclick="newGame()">🌹 New Game</button>
+</div>
+
+<div class="found-section">
+  <div class="found-label" id="foundLabel">🌹 Words found</div>
+  <div class="found-words" id="foundWords">
+    <span class="placeholder-text">No words yet. Tap letters below!</span>
+  </div>
+</div>
+
+<div class="builder-section">
+  <div class="word-display" id="wordDisplay">
+    <span class="placeholder-text">Tap letters to start!</span>
+  </div>
+  <div class="feedback" id="feedback"></div>
+</div>
+
+<div class="hex-section" id="hexSection"></div>
+
+<div class="actions">
+  <button class="btn btn-delete" onclick="deleteLetter()">⌫</button>
+  <button class="btn btn-submit" id="submitBtn" onclick="submitWord()" disabled>✓ Check Word</button>
+  <button class="btn btn-clear" onclick="clearWord()">✕ Clear</button>
+</div>
+
+<div class="actions" style="margin-top:16px;">
+  <button class="btn btn-share" id="shareBtn" onclick="shareScore()">🌸 Share my score</button>
+</div>
+<div id="shareConfirm" style="height:22px;text-align:center;font-size:0.85rem;font-weight:800;color:var(--sage-dark);margin-top:2px;"></div>
+
+<div class="progress-section" id="progressSection"></div>
+
+<div class="theme-section">
+  <div class="theme-label">🎨 Choose a theme</div>
+  <div class="theme-row" id="themeRow"></div>
+</div>
+
+<div class="ai-theme-section disabled-section" hidden style="display:none">
+  <div class="ai-theme-label">✨ Make your own theme<span class="coming-soon-pill">Coming Soon</span></div>
+  <div class="ai-theme-row">
+    <input class="ai-theme-input" id="aiThemeInput" type="text" placeholder="e.g. underwater pirates, cozy winter…" maxlength="60" disabled />
+    <button class="btn btn-ai" id="aiThemeBtn" disabled>✨ Create</button>
+  </div>
+  <div class="ai-status" id="aiStatus"></div>
+</div>
+
+<script src="assets/pw.js"></script>
+<script src="assets/words-en.js"></script>
+<script>window.PW_VALID = new Set(PW_WORDS.split(' ').map(t => t.charAt(0) === '*' ? t.slice(1) : t));</script>
+<script>
+const WORD_LIST = new Set([
+  "abandon","ability","able","about","above","abrupt","absence","academy","accept","ace","aced","aces",
+  "ache","acme","acorn","acre","across","act","active","actor","acts","actual","add","adopt",
+  "after","again","age","aged","ages","ago","agree","ah","ahead","aid","aide","aids",
+  "aim","aimed","aims","air","airs","aisle","ale","ales","alike","alive","all","allay",
+  "alley","allow","aloe","alone","along","aloof","aloud","also","alto","am","amber","amen",
+  "amid","an","and","angel","angle","angry","animal","ankle","answer","ant","ante","any",
+  "ape","apes","apple","apt","arc","arch","arcs","are","area","arena","argue","aria",
+  "arid","ark","arks","arm","arms","army","array","arrive","arrow","art","arts","as",
+  "ask","asked","asks","aspire","at","ate","attend","attic","audio","autumn","avoid","aw",
+  "awake","award","aware","awe","awed","awful","axe","axes","ay","aye","azure","baas",
+  "babe","baby","back","bad","badge","bag","baggy","bail","bake","baker","bale","ball",
+  "ballet","balls","balm","ban","banana","band","bands","bane","bang","bangs","banish","bank",
+  "banks","bar","bare","barge","bark","barn","baron","barrel","bash","basic","bask","basket",
+  "bat","batch","bath","bats","battle","bay","bays","be","beach","bead","beady","beak",
+  "beam","bean","beat","beauty","became","bed","beds","bee","been","beer","bees","before",
+  "began","begin","belief","bell","belle","bells","belong","below","belt","bench","bend","berry",
+  "best","bet","beta","bias","bid","bide","big","bike","bile","bill","bin","bins",
+  "bird","bishop","bit","bite","bits","black","blade","blank","blare","blast","blaze","blazed",
+  "bleat","bled","bleed","blend","bless","blew","blight","blind","blink","blip","block","blood",
+  "bloom","blossom","blow","blown","blue","blur","boa","boar","board","boat","bob","bobs",
+  "bode","bog","bogs","bole","bolt","bond","bone","bony","boo","book","boot","boots",
+  "bop","bore","born","both","bounce","bouncy","bow","bowl","box","boy","brag","braid",
+  "brain","bran","branch","brand","brass","brat","brave","bread","break","bream","breed","brew",
+  "briar","bride","bridge","brief","bright","brim","brine","bring","broad","broke","broken","brook",
+  "broom","brow","brown","brunt","brush","bud","buddy","bug","build","bull","bully","bump",
+  "bumpy","bun","bundle","bunk","bunny","buns","burn","burp","burst","bus","bust","but",
+  "button","buy","buzz","by","cab","cabin","cactus","cage","cake","came","camel","can",
+  "candy","cant","cap","cape","captain","car","card","care","carp","carry","cart","case",
+  "cash","cast","castle","cat","catch","cave","cedar","cent","center","certain","chad","chain",
+  "chair","chalk","change","chapter","charm","chase","chat","cheap","cheek","cheer","chef","chess",
+  "chest","chew","chick","chicken","chief","child","chill","chip","chirp","choice","choose","chop",
+  "chore","chump","chunk","circle","clam","clap","claw","clay","clean","clear","clerk","client",
+  "climb","cling","clip","clock","clone","clop","close","closet","cloth","cloud","clouds","clown",
+  "club","clue","coach","coal","coastal","coat","coax","cob","cobra","cobs","cod","cods",
+  "coffee","cog","cogs","coin","cold","collect","color","colt","combat","come","comfort","command",
+  "common","company","concept","cone","connect","cons","contain","control","cop","copper","coral","core",
+  "cork","corn","corner","correct","cost","cot","cots","cottage","cotton","couch","could","council",
+  "count","counter","country","couple","courage","course","court","cover","cow","cozy","crab","crack",
+  "craft","crane","crazy","cream","create","creek","crew","crisp","crop","cross","crow","crowd",
+  "crown","cruel","crumb","crumble","crush","cry","cub","cube","cubs","cult","cup","cups",
+  "cur","curb","curl","curly","curtain","cushion","cut","cute","cycle","dab","daffy","daily",
+  "daisy","dam","damp","dance","dancer","dandy","danger","dark","dart","dash","data","date",
+  "dawn","days","dead","deal","dean","dear","decide","deck","declare","decoy","deed","deep",
+  "delay","dell","delta","den","dent","dentist","depot","depth","derby","desert","deserve","design",
+  "desk","destroy","detail","dew","dial","diamond","dice","did","dig","digit","dill","dim",
+  "dinner","dip","dire","direct","dirt","dirty","disc","discuss","dish","disk","display","dizzy",
+  "do","dock","doe","does","dog","doggy","dolphin","dome","done","donkey","door","dorm",
+  "dose","dot","double","dove","down","drag","dragon","drain","drama","drape","draw","drawing",
+  "drawl","dream","dress","drew","drink","drip","drips","drive","drone","drool","droop","drop",
+  "drove","drown","drum","dry","dryer","dubs","duck","duel","dug","dull","dump","dune",
+  "during","dusk","dust","dwarf","dye","each","eager","eagle","ear","earl","early","earn",
+  "ears","earth","easily","east","easy","eat","edge","eels","effect","effort","egg","ego",
+  "eight","either","elbow","element","elf","elm","else","em","email","emit","emperor","empty",
+  "en","enable","end","endless","engine","enough","enter","equal","er","era","escape","essay",
+  "eve","even","event","ever","evil","ex","exact","exam","except","exotic","expand","expect",
+  "explore","extra","eye","fable","face","fact","factory","fail","failure","fair","fairy","faith",
+  "fall","fame","family","famous","fan","fancy","fang","fans","fantasy","far","fare","fart",
+  "fast","fat","fate","father","fawn","faze","feast","feather","fed","fee","feel","feet",
+  "fell","fern","festival","few","field","fifty","fig","fight","figs","figure","fill","film",
+  "fin","final","finally","find","fine","finger","finish","fins","fir","fire","firm","fish",
+  "fished","fist","fit","fits","fix","flag","flame","flare","flash","flask","flat","flaw",
+  "flea","fled","flee","flew","flick","flip","flit","flock","flood","floor","floss","flow",
+  "flower","flowers","flung","flute","fly","foam","focus","foes","fog","foggy","fold","folk",
+  "follow","fond","font","food","fool","for","force","ford","fore","forest","forge","fork",
+  "form","fort","forward","foster","found","fourth","fowl","fox","frail","frame","frank","free",
+  "freedom","fresh","friend","friends","frog","from","front","frost","froze","fruit","fruitful","fry",
+  "fuel","full","fun","fund","funky","funny","fur","fuse","future","fuzzy","gab","gale",
+  "gallant","gap","garden","gas","gaze","gear","gel","geld","gem","genre","gentle","get",
+  "ghost","giddy","gig","gilt","gin","give","glad","glade","gland","glare","glee","glen",
+  "glide","glitter","globe","gloom","glory","gloss","glove","glow","glue","gnu","go","goal",
+  "gobbled","god","gods","golden","golf","gone","goose","got","gown","grab","grace","grade",
+  "grain","gram","grand","grandma","grandpa","grant","grape","grasp","gray","graze","greed","green",
+  "greet","grew","grief","grin","grind","grins","grip","grips","grit","groan","grog","groom",
+  "gross","ground","group","grove","grow","grown","growth","guard","guess","guest","guide","guile",
+  "guise","gulch","gulf","gull","gulp","gum","gun","gush","gust","gut","gym","ha",
+  "hack","had","hail","hair","half","hall","halt","ham","hamster","hand","hang","hank",
+  "happen","happy","harbor","hare","harm","harp","harsh","harvest","has","hat","haven","hay",
+  "haze","hazel","he","heal","health","heap","hear","heat","heavy","hedge","heed","heel",
+  "held","hello","helm","help","helpful","hem","hen","hence","hens","her","herb","herbs",
+  "here","hero","heron","hew","hewn","hex","hi","hid","hidden","higher","hike","hill",
+  "him","hint","hip","hippo","hips","hire","hit","hits","hog","hole","holly","home",
+  "hone","honest","honey","honor","hood","hook","hop","hope","horn","horse","host","hot",
+  "hotel","hour","house","hover","how","hub","hued","hug","hull","hum","human","humid",
+  "hump","hung","hunt","hunter","hurry","hurt","husky","hut","hymn","ice","icecream","icily",
+  "id","idle","if","igloo","ill","image","imagine","imp","impact","imply","improve","in",
+  "inch","include","inform","ink","inlet","inn","inner","input","insect","inside","into","ion",
+  "ions","ire","iron","is","island","isle","issue","it","ivory","ivy","jab","jabs",
+  "jags","jam","jar","jaw","jaws","jay","jeer","jell","jet","jibe","jilt","jobs",
+  "jogs","joker","jolt","jot","jots","journey","joy","joys","jug","jugs","juice","juicy",
+  "jumbo","just","jut","kayak","keen","keep","keeper","keg","kelp","kern","kick","kid",
+  "kin","kind","king","kit","kitchen","kitten","knee","kneel","knelt","knew","knife","knight",
+  "knit","knob","knock","knot","know","koala","la","lab","label","lace","lack","lag",
+  "laid","lake","lamp","land","lane","lantern","lap","large","lark","laser","lash","last",
+  "late","later","laugh","launch","law","lawn","lax","layer","lead","leader","leaf","lean",
+  "leap","learn","least","leather","leave","led","ledge","left","leg","lend","lender","lens",
+  "lesson","let","letter","level","li","lick","lid","life","lift","light","lighten","like",
+  "lilac","limbo","lime","limited","line","linen","link","lion","lip","list","lit","little",
+  "live","liver","lizards","llama","lo","load","loan","local","lock","lodge","loft","log",
+  "long","look","loop","loopy","lore","lose","loss","lost","lot","lotus","loud","love",
+  "lovely","lover","low","luck","lucky","lug","lull","lumber","lump","lunar","lunch","lung",
+  "lusty","ma","machine","mad","made","magic","maid","mail","main","make","mall","man",
+  "mane","many","map","maple","marble","march","mare","mark","mars","mast","mat","match",
+  "mate","maul","maw","mayor","maze","me","meadow","mean","meat","medal","meet","melt",
+  "memo","men","mention","menu","merge","merit","merry","mesh","met","metal","mice","mid",
+  "mile","milk","mill","mind","mine","mint","mirror","miss","mist","mob","mode","model",
+  "mold","mole","molt","moment","money","monster","month","mood","moon","moose","mop","mope",
+  "more","morning","moss","mossy","most","mote","mother","motor","mount","mouse","mouth","move",
+  "movie","moving","mow","mu","much","mud","mug","mule","music","must","my","myth",
+  "nab","nag","nail","name","nap","nape","nature","nearly","need","nest","net","nets",
+  "next","nice","night","nine","nip","nit","nits","no","nob","noble","nod","noise",
+  "noodles","nor","north","not","notch","nothing","novel","now","nu","number","nun","nuns",
+  "nurse","nut","nuts","nymph","oak","oaken","oaks","oar","oasis","oat","object","oboe",
+  "ocean","od","odd","odds","ode","of","offer","office","offs","often","oh","oi",
+  "oil","ok","old","olive","om","omen","on","once","one","onion","only","open",
+  "opera","opt","or","orange","orb","orbit","orbs","orca","order","ore","ores","otter",
+  "our","ours","out","outer","outfit","outlet","outs","outside","owe","owed","owls","own",
+  "owned","owner","owns","ox","pa","pad","pads","painter","pal","palace","pale","pall",
+  "pan","panic","pans","pansy","pap","paper","par","pare","parent","park","parrot","part",
+  "pass","past","pat","patch","path","pause","pave","pay","pea","peace","peach","peacock",
+  "peak","pearl","peel","peer","peg","pelt","pen","pencil","peony","pep","pepper","perch",
+  "perfect","person","pet","petal","phase","pi","piano","pick","picture","pie","pig","pile",
+  "pilgrim","pill","pillow","pin","pine","ping","pipe","pit","place","plain","plan","plane",
+  "planet","plant","plate","play","player","playing","plaza","plea","plead","pleased","plod","plot",
+  "plow","ploy","pluck","plum","plumb","plume","plus","plush","ply","pocket","pod","poem",
+  "poet","point","pointed","polar","pole","poll","pond","pool","pop","poppy","popular","pore",
+  "pose","post","pot","potato","potter","pouch","pour","power","pox","pray","prayer","prep",
+  "press","pretty","prey","price","prick","pride","prime","prince","print","prize","pro","problem",
+  "prod","proof","prop","proper","prose","proud","proven","prune","pub","public","pug","pull",
+  "pulling","pump","pun","pup","pupil","pure","purple","purse","pus","push","put","qi",
+  "queen","quest","queue","quick","quiet","quirk","quota","quote","rabbi","rabbit","race","racket",
+  "radar","radio","rag","rage","rail","rain","rainbow","raise","rake","rally","ram","ramp",
+  "ran","ranch","rang","range","rank","rap","rapid","rasp","rat","rate","raw","ray",
+  "re","reach","read","ready","real","realize","realm","reap","reason","rebel","recap","red",
+  "reed","reef","reel","ref","region","relay","rely","remains","rent","rep","repair","reply",
+  "rescued","rest","restore","results","return","returns","ribbon","rice","rich","rid","riddle","ride",
+  "rider","ridge","rig","right","ring","rip","rise","risk","risky","rival","river","road",
+  "roam","roar","rob","robe","rock","rocket","rocky","rod","rodeo","role","roll","rolling",
+  "roof","rooftop","room","rope","rose","rot","rouge","rough","round","rove","rover","row",
+  "royal","rub","rug","ruin","rule","ruler","rum","run","rural","rush","rust","rusty",
+  "rut","rye","sac","sad","safe","sag","sage","sail","sake","salad","salt","sample",
+  "sand","sandy","sang","sank","sap","sash","sat","sauce","save","savvy","saw","say",
+  "scale","scan","scar","scatter","scene","scent","school","scooter","scout","scram","screw","scrub",
+  "sea","seagull","seal","seam","search","seas","season","secret","see","seed","seek","seem",
+  "seen","sees","seesaw","seize","self","sell","send","sense","serve","set","sets","settle",
+  "seven","sew","shade","shadows","shake","shall","shame","shape","share","shark","sharp","she",
+  "shed","sheen","sheep","shelf","shell","shelter","shift","shine","shining","ship","shirt","shoe",
+  "shop","shore","short","shot","shout","show","shut","shy","sick","side","sigh","sight",
+  "silk","silky","sill","silly","silver","simple","sin","since","sing","single","sink","sins",
+  "sip","sir","sister","sit","site","sits","six","size","sketch","ski","skid","skill",
+  "skip","skipped","skunk","sky","slam","slap","slate","sleep","sleepy","sleet","slice","slide",
+  "sliding","slight","slim","slip","slippery","slit","slits","slope","slot","slow","slug","slur",
+  "sly","small","smallest","smart","smell","smile","smoke","smooth","snack","snake","snap","snip",
+  "snow","snowfall","so","soak","soar","sob","sock","soft","soil","solar","sold","soldier",
+  "sole","solid","solve","some","someone","son","song","soon","sore","sort","soul","soup",
+  "sour","south","sow","spa","space","span","spare","spark","sparkle","speak","spear","special",
+  "spell","spend","spice","spill","spin","spinach","spine","spins","spit","spoke","spoon","sport",
+  "spot","spray","spring","spur","spy","squad","square","stab","stable","stack","staff","stage",
+  "stair","stale","stamp","stand","star","stark","starry","start","stash","state","stave","stay",
+  "steady","steam","steel","steep","steer","stem","step","stern","stew","stick","stiff","still",
+  "sting","stir","stock","stone","stood","stop","store","stories","storm","story","stout","straw",
+  "street","strip","strong","strum","stub","student","study","stuff","stun","sty","sub","such",
+  "sue","sugar","suit","sum","summer","sun","sunny","sunrise","sunset","super","support","surface",
+  "surge","survive","swallow","swap","sweet","swept","swift","swim","sword","symbol","syrup","ta",
+  "tab","table","tack","tail","take","tale","tall","tame","tan","tang","tap","taper",
+  "tar","target","task","taste","taut","tea","teach","teacher","teal","team","tear","teas",
+  "teen","teens","teeth","tell","temple","tempo","ten","tend","tender","tens","tense","tent",
+  "tenth","term","test","than","that","the","them","then","they","thick","thief","thin",
+  "thing","think","this","thorn","those","three","threw","throne","through","throw","thumb","ti",
+  "tick","tickled","tide","tie","tied","tier","tiger","tight","til","tile","till","timber",
+  "time","timer","tin","tins","tint","tints","tiny","tip","tire","tired","title","to",
+  "toad","toaster","today","toe","token","toll","tomb","tome","tone","tong","tonic","tonight",
+  "took","tool","top","topic","tore","torn","toss","total","toucan","touch","tough","tour",
+  "tower","town","toy","trace","track","trail","train","trait","tramp","trap","travel","tray",
+  "tree","trees","trek","trick","tried","trim","trio","trip","troll","troop","trouble","trout",
+  "truce","truck","true","trunk","trust","trusted","truth","tube","tuck","tuft","tug","tulip",
+  "tumor","tun","tune","tuner","tunic","turf","turn","turtle","tusk","tweed","twice","twin",
+  "twirl","twist","two","type","typical","ugly","uh","um","un","under","undo","unify",
+  "unique","unity","until","up","upon","upper","upright","upset","urban","urn","us","use",
+  "used","useful","user","usual","usually","ut","utter","vague","valid","valley","valleys","value",
+  "van","vane","vanish","vapor","vat","vault","vein","very","vest","vex","via","view",
+  "vigor","village","vim","vine","viola","violet","viper","vision","vital","vivid","vocal","voice",
+  "volt","vote","vow","wad","wade","wag","waist","waiting","wake","walk","walking","wall",
+  "wander","want","war","ward","warm","warming","warmth","wart","was","waste","watch","watched",
+  "water","wave","wax","we","weak","weal","weary","weather","weave","web","wed","wedge",
+  "weed","week","weekend","weep","weird","well","wend","went","were","west","whale","wheat",
+  "wheel","where","whether","which","while","whisper","white","whole","whose","wide","wield","wife",
+  "wig","wild","will","willow","wilt","win","wind","window","windows","wine","wing","wink",
+  "winner","winter","wisdom","wish","wit","witch","woe","wolf","woman","women","won","wonder",
+  "woo","wooden","woods","world","worm","worn","worried","worry","worth","would","wrap","wrath",
+  "wren","wrist","writ","write","writing","wrong","ya","yacht","yak","yam","yap","yard",
+  "yarn","ye","year","yearn","yell","yellow","yew","yo","yodel","you","young","your",
+  "yourself","youth","zap","zero","zigzag","zit","zone","zoo"
+])
+
+// ─── LETTER SETS ─────────────────────────────────────────────────────────────
+const LETTER_SETS = [
+  ['A','E','I','O','R','S','T','N','L'],
+  ['A','E','O','U','R','S','T','N','D'],
+  ['A','E','I','U','R','S','T','N','B'],
+  ['A','E','O','I','L','S','T','C','H'],
+  ['A','E','O','U','L','S','T','C','R'],
+  ['A','E','I','O','N','R','S','T','G'],
+  ['A','E','I','U','N','R','S','L','D'],
+  ['A','O','U','I','T','R','S','N','G'],
+  ['A','E','O','U','T','R','S','N','F'],
+  ['E','I','O','A','R','N','S','T','P'],
+  ['A','E','I','O','R','S','T','D','W'],
+  ['A','E','U','O','R','N','S','T','G'],
+  ['A','E','I','O','B','C','L','N','R'],
+  ['A','I','O','U','R','S','T','L','N'],
+  ['A','E','O','I','R','S','N','D','P'],
+  ['A','E','I','U','M','R','S','T','N'],
+  ['E','O','A','U','T','H','R','S','N'],
+  ['A','E','I','O','R','S','F','T','N'],
+  ['A','E','I','O','R','S','T','C','K'],
+  ['A','E','O','U','B','R','S','T','N'],
+];
+
+// ─── THEMES ──────────────────────────────────────────────────────────────────
+const THEMES = {
+  garden: {
+    key: 'garden', emoji: '🌹', name: 'Garden',
+    vars: {
+      '--bg':'#FFFFFF','--cream':'#FFF2F8','--pollen':'#FFD6E8','--gold':'#F56B9C','--gold-dark':'#2A1033','--sage':'#7A4FD6','--sage-dark':'#2A1033','--charcoal':'#2A1033','--pink':'#FFD6E8','--pink-dark':'#2A1033','--red':'#B0245A','--placeholder':'#7E6B7B','--found-border':'#EADCE6','--band':'#F56B9C',
+    },
+    levels: ['🌱 Seedling','🌸 Blooming','🌺 Flourishing','🌻 Garden Master'],
+    logo: '🌹 Choice<span>Words</span>',
+    tagline: '🌿 Wander the garden · Find words · Bloom! 🌸',
+    foundLabel: '🌹 Words found',
+    newGame: '🌹 New Game',
+    share: '🌸 Share my score',
+    confetti: ['🌸','🌼','✨','🌺','💛','🌷','⭐','🌻','💫','🎉'],
+    progress: ['🌸','🌼','🌺','🌷','🌻','💐','🌹','🏵️'],
+    success(len, pts) {
+      if (len <= 2) return `✨ Nice! ${pts}`;
+      if (len === 3) return `🌸 Good! ${pts}`;
+      if (len === 4) return `🌺 Great! ${pts}`;
+      if (len === 5) return `🌼 Brilliant! ${pts}`;
+      return `🌻 Amazing! ${pts}`;
+    },
+  },
+  galactic: {
+    key: 'galactic', emoji: '🚀', name: 'Galactic',
+    vars: {
+      '--bg':'#080818','--cream':'#10102e','--pollen':'#1c1a40',
+      '--gold':'#bb86fc','--gold-dark':'#9945e0',
+      '--sage':'#03dac6','--sage-dark':'#80deea',
+      '--charcoal':'#e8e0ff','--pink':'#1c1a40','--pink-dark':'#bb86fc',
+      '--red':'#ff5252','--placeholder':'#9d7fe0','--found-border':'#5a4090',
+    },
+    levels: ['🚀 Cadet','🛸 Pilot','🪐 Commander','🌌 Galaxy Brain'],
+    logo: '🚀 Space<span>Words</span>',
+    tagline: '🪐 Blast off · Find words · To infinity! 🌌',
+    foundLabel: '🛸 Words found',
+    newGame: '🚀 New Game',
+    share: '🌠 Share my score',
+    confetti: ['🚀','🪐','👾','🛰️','🌠','🛸','✨','⭐','💫','🌌'],
+    progress: ['🚀','🪐','👨‍🚀','👾','🛰️','🌠','🛸','🌌'],
+    success(len, pts) {
+      if (len <= 2) return `✨ Nice! ${pts}`;
+      if (len === 3) return `🛸 Good! ${pts}`;
+      if (len === 4) return `🪐 Great! ${pts}`;
+      if (len === 5) return `🚀 Brilliant! ${pts}`;
+      return `🌌 Amazing! ${pts}`;
+    },
+  },
+  candy: {
+    key: 'candy', emoji: '🍬', name: 'Candy',
+    vars: {
+      '--bg':'#fff0f8','--cream':'#ffe8f4','--pollen':'#ffd0e8',
+      '--gold':'#ff69b4','--gold-dark':'#e0408a',
+      '--sage':'#2dcc7a','--sage-dark':'#1a8a50',
+      '--charcoal':'#3a0030','--pink':'#fff4a0','--pink-dark':'#ccaa00',
+      '--red':'#ff2244','--placeholder':'#cc88aa','--found-border':'#f0a0cc',
+    },
+    levels: ['🍬 Nibble','🍩 Sweet Tooth','🧁 Sugar Rush','🎂 Candy Master'],
+    logo: '🍬 Sweet<span>Words</span>',
+    tagline: '🍭 Pick your letters · Make words · Yum! 🍦',
+    foundLabel: '🍩 Words found',
+    newGame: '🍬 New Game',
+    share: '🧁 Share my score',
+    confetti: ['🍭','🍦','🍩','🧁','🍬','🍫','🍨','⭐','✨','💛'],
+    progress: ['🍭','🍦','🍩','🥨','🧁','🍬','🍫','🍨'],
+    success(len, pts) {
+      if (len <= 2) return `🍬 Nice! ${pts}`;
+      if (len === 3) return `🍩 Good! ${pts}`;
+      if (len === 4) return `🧁 Great! ${pts}`;
+      if (len === 5) return `🍭 Brilliant! ${pts}`;
+      return `🎂 Amazing! ${pts}`;
+    },
+  },
+  prehistoric: {
+    key: 'prehistoric', emoji: '🦖', name: 'Dino',
+    vars: {
+      '--bg':'#0d1a08','--cream':'#162210','--pollen':'#1e3015',
+      '--gold':'#ff8c00','--gold-dark':'#cc6000',
+      '--sage':'#66bb6a','--sage-dark':'#a5d6a7',
+      '--charcoal':'#f0f4e8','--pink':'#1e2a18','--pink-dark':'#ff8c00',
+      '--red':'#ff5252','--placeholder':'#7aaa5a','--found-border':'#4a7a2a',
+    },
+    levels: ['🥚 Hatchling','🦎 Juvenile','🦕 Apex','🦖 T-Rex'],
+    logo: '🦖 Dino<span>Words</span>',
+    tagline: '🌋 Stomp around · Find words · ROAR! 🦕',
+    foundLabel: '🦴 Words found',
+    newGame: '🦖 New Game',
+    share: '🦴 Share my score',
+    confetti: ['🦖','🦕','🌋','🦴','🌴','🍃','🥚','🦎','⭐','✨'],
+    progress: ['🦖','🦕','🌋','🦴','🌴','🍃','🥚','🦎'],
+    success(len, pts) {
+      if (len <= 2) return `🥚 Nice! ${pts}`;
+      if (len === 3) return `🦴 Good! ${pts}`;
+      if (len === 4) return `🦕 Great! ${pts}`;
+      if (len === 5) return `🦖 Brilliant! ${pts}`;
+      return `🌋 Amazing! ${pts}`;
+    },
+  },
+  fairytale: {
+    key: 'fairytale', emoji: '🏰', name: 'Fairytale',
+    vars: {
+      '--bg':'#f8f4ff','--cream':'#f0e8ff','--pollen':'#e2d0ff',
+      '--gold':'#9966dd','--gold-dark':'#7744bb',
+      '--sage':'#5a8a40','--sage-dark':'#3a6020',
+      '--charcoal':'#2a1a4a','--pink':'#fff0a0','--pink-dark':'#cc9900',
+      '--red':'#cc2244','--placeholder':'#aa88cc','--found-border':'#ccbbee',
+    },
+    levels: ['🍄 Apprentice','🧚 Enchanter','🦄 Wizard','👑 Royalty'],
+    logo: '🏰 Magic<span>Words</span>',
+    tagline: '🦄 Wander the forest · Find words · Enchanted! 🪄',
+    foundLabel: '👑 Words found',
+    newGame: '🏰 New Game',
+    share: '🦄 Share my score',
+    confetti: ['🦄','🏰','🍄','🧚','👑','🪄','🦉','💎','✨','💜'],
+    progress: ['🦄','🏰','🍄','🧚','👑','🪄','🦉','💎'],
+    success(len, pts) {
+      if (len <= 2) return `✨ Nice! ${pts}`;
+      if (len === 3) return `🍄 Good! ${pts}`;
+      if (len === 4) return `🏰 Great! ${pts}`;
+      if (len === 5) return `🦄 Brilliant! ${pts}`;
+      return `💎 Amazing! ${pts}`;
+    },
+  },
+  puppies: {
+    key: 'puppies', emoji: '🐶', name: 'Puppies',
+    vars: {
+      '--bg':'#f4f8ff','--cream':'#e8f0ff','--pollen':'#d0e4ff',
+      '--gold':'#5a9ae0','--gold-dark':'#2a6abf',
+      '--sage':'#4a80cc','--sage-dark':'#1a4a9a',
+      '--charcoal':'#1a2a4a','--pink':'#ffd8e8','--pink-dark':'#e87aaa',
+      '--red':'#e03060','--placeholder':'#88aacc','--found-border':'#b0ccee',
+    },
+    levels: ['🐾 Puppy','🐶 Good Boy','🐕 Best Boy','🏆 Top Dog'],
+    logo: '🐶 Puppy<span>Words</span>',
+    tagline: '🐾 Sniff out letters · Find words · Woof! 🦴',
+    foundLabel: '🦴 Words found',
+    newGame: '🐶 New Game',
+    share: '🐾 Share my score',
+    confetti: ['🐶','🐾','⭐','🦴','💙','🐕','✨','🌟','💫','🎉'],
+    progress: ['🐶','🐾','🦴','🐕','🐩','🐶','🐾','🦴'],
+    success(len, pts) {
+      if (len <= 2) return `✨ Nice! ${pts}`;
+      if (len === 3) return `🐾 Good! ${pts}`;
+      if (len === 4) return `🐶 Great! ${pts}`;
+      if (len === 5) return `🦴 Brilliant! ${pts}`;
+      return `🐕 Amazing! ${pts}`;
+    },
+  },
+  disco: {
+    key: 'disco', emoji: '🪩', name: 'Disco',
+    vars: {
+      '--bg':'#080810','--cream':'#12121e','--pollen':'#1c1c32',
+      '--gold':'#ff6ec7','--gold-dark':'#cc3a9a',
+      '--sage':'#00e5c8','--sage-dark':'#00b8a0',
+      '--charcoal':'#f0e8ff','--pink':'#1a0a30','--pink-dark':'#ff6ec7',
+      '--red':'#ff3366','--placeholder':'#6644aa','--found-border':'#3a2060',
+    },
+    levels: ['🪩 Groover','💃 Floor Filler','🕺 Disco Queen','✨ Studio 54'],
+    logo: '🪩 Disco<span>Words</span>',
+    tagline: '✨ Hit the floor · Find words · Boogie! 💃',
+    foundLabel: '🎵 Words found',
+    newGame: '🪩 New Game',
+    share: '✨ Share my score',
+    confetti: ['🪩','✨','💜','💛','🩷','🌟','💚','🩵','⭐','🎵'],
+    progress: ['🪩','✨','💜','💛','🩷','🌟','💚','🩵'],
+    success(len, pts) {
+      if (len <= 2) return `✨ Nice! ${pts}`;
+      if (len === 3) return `🎵 Groovy! ${pts}`;
+      if (len === 4) return `💃 Funky! ${pts}`;
+      if (len === 5) return `🪩 Boogie! ${pts}`;
+      return `✨ Studio 54! ${pts}`;
+    },
+    setup() {
+      const style = document.createElement('style');
+      style.id = 'disco-style';
+      style.textContent = `
+        #disco-shimmer {
+          position: fixed; inset: 0;
+          pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .disco-beam {
+          position: absolute; top: 0; left: 50%;
+          width: 3px; height: 130vh;
+          transform-origin: top center;
+          border-radius: 0 0 4px 4px;
+        }
+        #disco-sparkles {
+          position: absolute; inset: 0;
+          background-image:
+            radial-gradient(circle 2px   at 12% 22%, rgba(255,255,255,.95) 0%, transparent 100%),
+            radial-gradient(circle 1.5px at 33% 58%, rgba(255,255,255,.8)  0%, transparent 100%),
+            radial-gradient(circle 2px   at 58% 14%, rgba(255,200,255,.9)  0%, transparent 100%),
+            radial-gradient(circle 1px   at 74% 48%, rgba(200,255,255,.85) 0%, transparent 100%),
+            radial-gradient(circle 2.5px at 88% 72%, rgba(255,255,200,.9)  0%, transparent 100%),
+            radial-gradient(circle 1px   at 22% 84%, rgba(255,255,255,.7)  0%, transparent 100%),
+            radial-gradient(circle 1.5px at 67% 67%, rgba(255,200,255,.8)  0%, transparent 100%),
+            radial-gradient(circle 2px   at 44% 38%, rgba(200,255,255,.75) 0%, transparent 100%),
+            radial-gradient(circle 1px   at  5% 50%, rgba(255,255,255,.6)  0%, transparent 100%),
+            radial-gradient(circle 1.5px at 92% 30%, rgba(255,255,200,.8)  0%, transparent 100%),
+            radial-gradient(circle 1px   at 50% 90%, rgba(255,255,255,.7)  0%, transparent 100%),
+            radial-gradient(circle 2px   at 78% 10%, rgba(200,255,255,.85) 0%, transparent 100%),
+            radial-gradient(circle 1px   at 18% 42%, rgba(255,255,255,.6)  0%, transparent 100%),
+            radial-gradient(circle 2px   at 62% 82%, rgba(255,220,255,.8)  0%, transparent 100%);
+          opacity: .6;
+        }
+        #disco-sparkles2 {
+          position: absolute; inset: 0;
+          background-image:
+            radial-gradient(circle 1px   at 8%  75%, rgba(255,255,255,.7)  0%, transparent 100%),
+            radial-gradient(circle 1.5px at 28% 18%, rgba(200,255,255,.8)  0%, transparent 100%),
+            radial-gradient(circle 2px   at 52% 44%, rgba(255,255,200,.9)  0%, transparent 100%),
+            radial-gradient(circle 1px   at 80% 88%, rgba(255,200,255,.75) 0%, transparent 100%),
+            radial-gradient(circle 1.5px at 95% 55%, rgba(255,255,255,.8)  0%, transparent 100%),
+            radial-gradient(circle 2px   at 38% 70%, rgba(200,255,255,.85) 0%, transparent 100%),
+            radial-gradient(circle 1px   at 70% 28%, rgba(255,255,255,.7)  0%, transparent 100%);
+          opacity: .7;
+        }
+      `;
+      document.head.appendChild(style);
+
+      const shimmer = document.createElement('div');
+      shimmer.id = 'disco-shimmer';
+
+      const beams = [
+        { color: 'rgba(255,110,199,0.55)', angle: -55 },
+        { color: 'rgba(0,229,200,0.5)',    angle:  42 },
+        { color: 'rgba(255,215,0,0.42)',   angle: -28 },
+        { color: 'rgba(180,80,255,0.48)',  angle:  60 },
+        { color: 'rgba(100,200,255,0.45)', angle: -68 },
+        { color: 'rgba(255,90,90,0.4)',    angle:  22 },
+      ];
+      beams.forEach((b) => {
+        const beam = document.createElement('div');
+        beam.className = 'disco-beam';
+        beam.style.cssText = `
+          background: linear-gradient(to bottom, ${b.color} 0%, transparent 75%);
+          box-shadow: 0 0 18px 8px ${b.color};
+          transform: rotate(${b.angle}deg);
+          opacity: .55;
+        `;
+        shimmer.appendChild(beam);
+      });
+
+      const sparkles  = document.createElement('div'); sparkles.id  = 'disco-sparkles';
+      const sparkles2 = document.createElement('div'); sparkles2.id = 'disco-sparkles2';
+      shimmer.appendChild(sparkles);
+      shimmer.appendChild(sparkles2);
+      document.body.insertBefore(shimmer, document.body.firstChild);
+    },
+    teardown() {
+      document.getElementById('disco-shimmer')?.remove();
+      document.getElementById('disco-style')?.remove();
+    },
+  },
+  woodland: {
+    key: 'woodland', emoji: '🌲', name: 'Woodland',
+    vars: {
+      '--bg':'#f6f1e6','--cream':'#ede5d0','--pollen':'#d8cba8',
+      '--gold':'#9a6018','--gold-dark':'#724010',
+      '--sage':'#4e7a38','--sage-dark':'#2e5220',
+      '--charcoal':'#2a1c0c','--pink':'#f0dfc8','--pink-dark':'#b86c3a',
+      '--red':'#c03020','--placeholder':'#9a8060','--found-border':'#c4ae7a',
+    },
+    levels: ['🐣 Fledgling','🐰 Forest Friend','🦊 Wood Wanderer','🐻 Forest Guardian'],
+    logo: '🌲 Wood<span>Words</span>',
+    tagline: '🍄 Wander the woods · Find words · Hooray! 🦉',
+    foundLabel: '🦊 Words found',
+    newGame: '🌲 New Game',
+    share: '🐾 Share my score',
+    confetti: ['🐻','🦊','🐰','🌲','🍄','🌸','🦉','🌿','⭐','🍂'],
+    progress: ['🐻','🦊','🐰','🌲','🍄','🌸','🦉','🍂'],
+    success(len, pts) {
+      if (len <= 2) return `🌿 Nice! ${pts}`;
+      if (len === 3) return `🐰 Good! ${pts}`;
+      if (len === 4) return `🦊 Great! ${pts}`;
+      if (len === 5) return `🐻 Brilliant! ${pts}`;
+      return `🦉 Amazing! ${pts}`;
+    },
+  },
+  pirate: {
+    key: 'pirate', emoji: '🏴‍☠️', name: 'Pirate',
+    vars: {
+      '--bg':'#0f2744','--cream':'#1a3a5c','--pollen':'#1e4a72',
+      '--gold':'#f5c518','--gold-dark':'#c49a00',
+      '--sage':'#cc2b2b','--sage-dark':'#e8c050',
+      '--charcoal':'#f0ead8','--pink':'#0a1e36','--pink-dark':'#f5c518',
+      '--red':'#ff4444','--placeholder':'#6a8faa','--found-border':'#2a5a80',
+    },
+    levels: ['⚓ Deckhand','🦜 Sailor','🗡️ First Mate','☠️ Captain'],
+    logo: '🏴‍☠️ Pirate<span>Words</span>',
+    tagline: '⚓ Sail the seas · Find words · Arrr! 🦜',
+    foundLabel: '💰 Words found',
+    newGame: '🏴‍☠️ New Game',
+    share: '☠️ Share my score',
+    confetti: ['🏴‍☠️','💰','⚓','🦜','💎','⚔️','🗺️','💀','⭐','✨'],
+    progress: ['⚓','🦜','💰','⚔️','🗺️','💎','💀','🏴‍☠️'],
+    success(len, pts) {
+      if (len <= 2) return `⚓ Nice! ${pts}`;
+      if (len === 3) return `🦜 Arrr! ${pts}`;
+      if (len === 4) return `💰 Treasure! ${pts}`;
+      if (len === 5) return `⚔️ Blimey! ${pts}`;
+      return `☠️ Shiver me timbers! ${pts}`;
+    },
+  },
+  beach: {
+    key: 'beach', emoji: '🏖️', name: 'Beach',
+    vars: {
+      '--bg':'#fffbf0','--cream':'#fff5d6','--pollen':'#ffe8a0',
+      '--gold':'#f5a623','--gold-dark':'#c47d00',
+      '--sage':'#2a9d8f','--sage-dark':'#1a7068',
+      '--charcoal':'#1a3a4a','--pink':'#ffd6c8','--pink-dark':'#e07050',
+      '--red':'#e03030','--placeholder':'#9aaa88','--found-border':'#f0cc88',
+    },
+    levels: ['🐚 Paddler','🦀 Beachcomber','🌊 Surfer','🏄 Wave Rider'],
+    logo: '🏖️ Beach<span>Words</span>',
+    tagline: '🌊 Ride the waves · Find words · Woohoo! ☀️',
+    foundLabel: '🐚 Words found',
+    newGame: '🏖️ New Game',
+    share: '🌊 Share my score',
+    confetti: ['🏖️','🌊','🐚','🦀','⭐','☀️','🐠','🌴','✨','🦞'],
+    progress: ['🐚','🦀','🌊','☀️','🐠','🌴','🏄','🦞'],
+    success(len, pts) {
+      if (len <= 2) return `🐚 Nice! ${pts}`;
+      if (len === 3) return `🌊 Splash! ${pts}`;
+      if (len === 4) return `🦀 Radical! ${pts}`;
+      if (len === 5) return `☀️ Gnarly! ${pts}`;
+      return `🏄 Hang ten! ${pts}`;
+    },
+  },
+};
+
+let currentTheme = THEMES.garden;
+let _lastTheme = null;
+
+// ─── GAME STATE ───────────────────────────────────────────────────────────────
+let letters = [];
+let currentWord = [];
+let foundWords = [];
+let score = 0;
+let currentLevel = 0;
+const LEVEL_MILESTONES = [0, 50, 100, 150];
+
+// ─── THEME SYSTEM ────────────────────────────────────────────────────────────
+function applyTheme(key) {
+  const theme = THEMES[key];
+  if (!theme) return;
+
+  // Teardown previous theme (removes injected DOM/styles e.g. disco shimmer)
+  if (_lastTheme && _lastTheme.teardown) _lastTheme.teardown();
+
+  currentTheme = theme;
+  _lastTheme = theme;
+
+  // Apply CSS variables
+  const root = document.documentElement;
+  root.style.removeProperty('--band');
+  Object.entries(theme.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+
+  // Update text content
+  document.getElementById('logoEl').innerHTML = theme.logo;
+  document.getElementById('taglineEl').textContent = theme.tagline;
+  document.getElementById('foundLabel').textContent = theme.foundLabel;
+  document.getElementById('newGameBtn').textContent = theme.newGame;
+  document.getElementById('shareBtn').textContent = theme.share;
+  // Nav bar: update emoji to match active theme
+  document.getElementById('navLogoEl').textContent = theme.emoji + ' ChoiceWords';
+
+  // Refresh level name in new theme's vocabulary
+  const levels = theme.levels || ['🌱 Lv1','🌸 Lv2','🌺 Lv3','🌻 Lv4'];
+  document.getElementById('levelName').textContent = levels[Math.min(currentLevel, levels.length - 1)];
+
+  // Update progress if words found
+  if (foundWords.length > 0) updateProgress();
+
+  // Mark active button
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.theme === key);
+  });
+
+  // Run any theme-specific setup (e.g. disco shimmer injection)
+  if (theme.setup) theme.setup();
+
+  // Save preference
+  try { localStorage.setItem('pathwords-theme', key); } catch {}
+}
+
+function buildThemePicker() {
+  const row = document.getElementById('themeRow');
+  row.innerHTML = '';
+  Object.values(THEMES).forEach(theme => {
+    const btn = document.createElement('button');
+    btn.className = 'theme-btn' + (theme.key === 'garden' ? ' active' : '');
+    btn.dataset.theme = theme.key;
+    btn.innerHTML = `<span class="theme-emoji">${theme.emoji}</span><span class="theme-name">${theme.name}</span>`;
+    btn.onclick = () => applyTheme(theme.key);
+    row.appendChild(btn);
+  });
+}
+
+// ─── GAME FUNCTIONS ───────────────────────────────────────────────────────────
+function newGame() {
+  const set = LETTER_SETS[Math.floor(Math.random() * LETTER_SETS.length)];
+  letters = [...set].sort(() => Math.random() - 0.5);
+  currentWord = [];
+  foundWords = [];
+  score = 0;
+  currentLevel = 0;
+  renderGrid();
+  renderFoundWords();
+  updateScore();
+  updateWordDisplay();
+  setFeedback('', '');
+  document.getElementById('progressSection').innerHTML = '';
+}
+
+function renderGrid() {
+  const section = document.getElementById('hexSection');
+  section.innerHTML = '';
+  [[0,1,2],[3,4,5],[6,7,8]].forEach(row => {
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'hex-row';
+    row.forEach(i => {
+      const btn = document.createElement('button');
+      btn.className = 'hex-btn';
+      btn.id = `hex-${i}`;
+      btn.textContent = letters[i];
+      btn.setAttribute('aria-label', `Letter ${letters[i]}`);
+      btn.setAttribute('tabindex', '-1');
+      btn.addEventListener('pointerdown', e => { e.preventDefault(); tapLetter(i); });
+      rowDiv.appendChild(btn);
+    });
+    section.appendChild(rowDiv);
+  });
+}
+
+function tapLetter(i) {
+  const btn = document.getElementById(`hex-${i}`);
+  btn.classList.add('pressed');
+  setTimeout(() => btn.classList.remove('pressed'), 120);
+  currentWord.push({letter: letters[i], index: i});
+  updateWordDisplay();
+  setFeedback('', '');
+}
+
+function deleteLetter() {
+  if (!currentWord.length) return;
+  currentWord.pop();
+  updateWordDisplay();
+  setFeedback('', '');
+}
+
+function clearWord() {
+  currentWord = [];
+  updateWordDisplay();
+  setFeedback('', '');
+}
+
+function updateWordDisplay() {
+  const display = document.getElementById('wordDisplay');
+  if (!currentWord.length) {
+    display.innerHTML = '<span class="placeholder-text">Tap letters to start!</span>';
+    document.getElementById('submitBtn').disabled = true;
+    return;
+  }
+  display.innerHTML = '';
+  currentWord.forEach(({letter}) => {
+    const span = document.createElement('span');
+    span.className = 'word-letter';
+    span.textContent = letter;
+    display.appendChild(span);
+  });
+  document.getElementById('submitBtn').disabled = currentWord.length < 2;
+}
+
+const wordCache = {};
+
+async function submitWord() {
+  const word = currentWord.map(l => l.letter).join('').toLowerCase();
+  const theme = currentTheme; // capture NOW — don't let theme switching affect the emoji
+  if (word.length < 2) { setFeedback('Need 2+ letters! 🌱', 'bad'); return; }
+  if (foundWords.includes(word)) {
+    setFeedback('Already found that one!', 'dup');
+    shakeBuild(); return;
+  }
+
+  document.getElementById('submitBtn').disabled = true;
+
+  if (WORD_LIST.has(word)) {
+    document.getElementById('submitBtn').disabled = false;
+    acceptWord(word, theme); return;
+  }
+
+  if (word in wordCache) {
+    document.getElementById('submitBtn').disabled = false;
+    if (wordCache[word]) { acceptWord(word, theme); } else { rejectWord(word); }
+    return;
+  }
+
+  // Built-in word list: works offline and sends nothing over the internet.
+  const ok = !!(window.PW_VALID && window.PW_VALID.has(word));
+  wordCache[word] = ok;
+  document.getElementById('submitBtn').disabled = false;
+  if (ok) { acceptWord(word, theme); } else { rejectWord(word); }
+}
+
+function acceptWord(word, theme) {
+  foundWords.push(word);
+  score += word.length;
+  if (window.PW) PW.update('garden', g => {
+    const n = foundWords.length;
+    g.bestWords = Math.max(g.bestWords || 0, n);
+    g.stars = Math.max(g.stars || 0, n >= 20 ? 3 : n >= 10 ? 2 : n >= 3 ? 1 : 0);
+  });
+  updateScore();
+  renderFoundWords();
+  triggerConfetti();
+  glowBuild();
+  const pts = `+${word.length} point${word.length > 1 ? 's' : ''}`;
+  setFeedback(theme.success(word.length, pts), 'good');
+  updateProgress();
+  currentWord = [];
+  setTimeout(updateWordDisplay, 300);
+}
+
+function rejectWord(word) {
+  setFeedback(`Hmm, "${word}" isn't a word. Try again! 🤔`, 'bad');
+  shakeBuild();
+  currentWord = [];
+  updateWordDisplay();
+}
+
+function shakeBuild() {
+  const d = document.getElementById('wordDisplay');
+  d.classList.remove('shake'); void d.offsetWidth;
+  d.classList.add('shake');
+  setTimeout(() => d.classList.remove('shake'), 400);
+}
+
+function glowBuild() {
+  const d = document.getElementById('wordDisplay');
+  d.classList.remove('glow'); void d.offsetWidth;
+  d.classList.add('glow');
+  setTimeout(() => d.classList.remove('glow'), 500);
+}
+
+function setFeedback(msg, type) {
+  const el = document.getElementById('feedback');
+  el.textContent = msg;
+  el.className = 'feedback ' + type;
+}
+
+function renderFoundWords() {
+  const el = document.getElementById('foundWords');
+  if (!foundWords.length) {
+    el.innerHTML = '<span class="placeholder-text">No words yet. Tap letters below!</span>';
+    return;
+  }
+  if (foundWords.length === 1) { el.innerHTML = ''; }
+  const chip = document.createElement('span');
+  chip.className = 'word-chip';
+  chip.textContent = foundWords[foundWords.length - 1];
+  el.insertBefore(chip, el.firstChild);
+}
+
+function updateScore() {
+  document.getElementById('wordCount').textContent = foundWords.length;
+  document.getElementById('scoreCount').textContent = score;
+
+  // Work out which level we're on
+  const newLevel = LEVEL_MILESTONES.filter(m => score >= m).length - 1;
+  const levels = currentTheme.levels || ['🌱 Lv1','🌸 Lv2','🌺 Lv3','🌻 Lv4'];
+  document.getElementById('levelName').textContent = levels[Math.min(newLevel, levels.length - 1)];
+
+  // Fire level-up if we just crossed a milestone
+  if (newLevel > currentLevel) {
+    currentLevel = newLevel;
+    showLevelUp(levels[Math.min(currentLevel, levels.length - 1)]);
+  }
+}
+
+function showLevelUp(levelName) {
+  // Big confetti burst
+  triggerConfetti();
+  triggerConfetti();
+
+  // Toast
+  const toast = document.createElement('div');
+  toast.className = 'levelup-toast';
+  toast.innerHTML = `
+    <span class="toast-emoji">🎉</span>
+    <span class="toast-title">Level Up!</span>
+    <span class="toast-sub">${levelName}</span>
+  `;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 2500);
+}
+
+function updateProgress() {
+  const p = currentTheme.progress;
+  const section = document.getElementById('progressSection');
+  const flowers = foundWords.map((_, i) => p[i % p.length]).join('');
+  section.innerHTML = `<div class="progress-flowers">${flowers}</div>`;
+}
+
+function triggerConfetti() {
+  requestAnimationFrame(() => {
+    const container = document.getElementById('confettiContainer');
+    const emojis = currentTheme.confetti;
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('div');
+      p.className = 'confetti-piece';
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = (15 + Math.random() * 70) + '%';
+      p.style.top  = (25 + Math.random() * 25) + '%';
+      p.style.animationDelay = (Math.random() * 0.3) + 's';
+      p.style.fontSize = (0.9 + Math.random() * 0.9) + 'rem';
+      container.appendChild(p);
+      setTimeout(() => p.remove(), 1500);
+    }
+  });
+}
+
+// ─── KEYBOARD ────────────────────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (document.activeElement === document.getElementById('aiThemeInput')) return;
+  const key = e.key;
+  if (/^[a-zA-Z]$/.test(key)) {
+    const upper = key.toUpperCase();
+    if (letters.includes(upper)) tapLetter(letters.indexOf(upper));
+    return;
+  }
+  if (key === 'Enter')     { if (currentWord.length >= 2) submitWord(); return; }
+  if (key === 'Backspace') { deleteLetter(); return; }
+  if (key === 'Escape')    { clearWord(); return; }
+});
+
+// ─── SHARE ───────────────────────────────────────────────────────────────────
+function shareScore() {
+  const el = document.getElementById('shareConfirm');
+  if (foundWords.length === 0) {
+    el.textContent = 'Find some words first! 🌱';
+    setTimeout(() => el.textContent = '', 2000);
+    return;
+  }
+  const p = currentTheme.progress;
+  const flowers = foundWords.map((_, i) => p[i % p.length]).join('');
+  const text = `${flowers}\nI found ${foundWords.length} word${foundWords.length > 1 ? 's' : ''} and scored ${score} points on ChoiceWords!\npathwords.netlify.app`;
+  navigator.clipboard.writeText(text).then(() => {
+    el.textContent = '✅ Copied to clipboard!';
+    setTimeout(() => el.textContent = '', 2500);
+  }).catch(() => { prompt('Copy this to share:', text); });
+}
+
+// AI theme generator removed for the kids' app (it needed an online service). Parked idea.
+function generateAITheme() {}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('aiThemeInput')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') generateAITheme();
+  });
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+buildThemePicker();
+// Restore saved theme, or default to Deep Sea
+try {
+  const saved = localStorage.getItem('pathwords-theme');
+  applyTheme((saved && THEMES[saved]) ? saved : 'garden');
+} catch {
+  applyTheme('garden');
+}
+newGame();
+</script>
+</body>
+</html>

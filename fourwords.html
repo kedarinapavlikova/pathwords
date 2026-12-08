@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FourWords · Pathwords</title>
+<meta name="theme-color" content="#C9A7EB">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="assets/jamjar.css">
+<style>
+:root{--band:var(--jj-lavender);--band-ink:var(--jj-ink);--g:#7A4FD6;--g-deep:#2A1033;--g-soft:#F1E8FB;--bg:#FFF2F8;--ink:#2A1033;--muted:#6B5670;--t:58px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#FFFFFF}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
+.app{width:100%;max-width:520px;background:var(--bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:560px){.app{margin:24px 0;min-height:auto;border-radius:28px;box-shadow:0 0 0 2px var(--jj-line);overflow:hidden}}
+button{font-family:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--g-deep);outline-offset:2px}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.on{display:flex}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 14px 8px}
+.round{width:48px;height:48px;border-radius:16px;border:none;background:#fff;box-shadow:0 0 0 2px var(--jj-line);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
+.round:active{transform:scale(.94)}
+.title{flex:1;text-align:center;min-width:0}
+.title h1{font-family:'Fraunces',Georgia,serif;font-size:23px;color:var(--g-deep);line-height:1.1;font-weight:900}
+.title p{font-size:14px;color:var(--muted);margin-top:2px}
+.chip{display:flex;align-items:center;gap:5px;background:#fff;border-radius:16px;padding:0 12px;height:48px;font-weight:700;font-size:16px;color:#6E4F00;box-shadow:0 0 0 2px var(--jj-line)}
+
+.tabs{display:flex;gap:8px;padding:4px 16px 12px}
+.tab{flex:1;min-height:52px;border:none;border-radius:16px;background:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 0 0 2px var(--jj-line);line-height:1.15}
+.tab small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--g-deep);color:#fff}
+.tab[aria-selected="true"] small{color:rgba(255,255,255,.9)}
+.how{margin:0 16px 12px;padding:12px 14px;border-radius:16px;background:#fff;font-size:15px;line-height:1.45;color:var(--muted)}
+.how b{color:var(--ink)}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 24px}
+.pz{border:none;border-radius:16px;background:#fff;min-height:64px;padding:10px;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;box-shadow:0 0 0 2px var(--jj-line);font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:18px;letter-spacing:1px}
+.pz:active{transform:scale(.96)}
+.pz .ar{color:var(--g);font-family:'Instrument Sans',sans-serif}
+.pz.done{background:var(--g-soft)}
+
+/* Ladder */
+.ladder{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 10px 8px}
+.rung{display:flex;gap:6px;align-items:center;position:relative}
+.rung .tag{position:absolute;left:calc(-1 * var(--t) - 4px);width:var(--t);text-align:right;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.tile{width:var(--t);height:var(--t);border-radius:14px;border:none;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:calc(var(--t)*.5);box-shadow:0 2px 0 #EADCE6;text-transform:uppercase}
+.rung.past .tile{background:var(--g-soft);box-shadow:none;width:calc(var(--t)*.72);height:calc(var(--t)*.72);font-size:calc(var(--t)*.36)}
+.rung.past .tile.ch{background:var(--g);color:#fff}
+.rung.cur .tile{cursor:pointer;border:3px solid transparent}
+.rung.cur .tile.pick{border-color:var(--g-deep);background:#FFF7CC;transform:translateY(-3px)}
+.rung.cur .tile.hinted{animation:glow 1s ease 3}
+@keyframes glow{50%{background:#FFE680}}
+.rung.goal .tile{background:transparent;border:3px dashed var(--g);box-shadow:none;color:var(--g-deep)}
+.rung.goal.reached .tile{background:var(--g);color:#fff;border-color:var(--g)}
+.dots{color:var(--muted);font-size:20px;line-height:1;letter-spacing:4px}
+.msg{min-height:30px;text-align:center;font-size:16px;font-weight:600;color:var(--muted);padding:0 16px}
+.msg.good{color:var(--g-deep)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .35s ease}
+.tools{display:flex;justify-content:center;gap:10px;padding:6px 14px}
+.tool{min-height:46px;padding:0 16px;border-radius:999px;border:none;background:#fff;font-weight:700;font-size:15px;color:var(--g-deep);cursor:pointer;box-shadow:0 0 0 2px var(--jj-line)}
+.tool:disabled{opacity:.4}
+.kb{display:flex;flex-direction:column;gap:7px;padding:4px 5px 12px}
+.kr{display:flex;justify-content:center;gap:5px}
+.key{flex:1;max-width:44px;height:52px;border:none;border-radius:10px;background:#fff;font-weight:700;font-size:19px;cursor:pointer;box-shadow:0 0 0 2px var(--jj-line);touch-action:manipulation}
+.key:active{background:var(--g-soft);transform:scale(.94)}
+.kb.off .key{opacity:.45}
+
+.scrim{position:fixed;inset:0;background:rgba(45,45,45,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:60}
+.scrim.show{display:flex}
+.win{background:#fff;border-radius:26px;padding:28px 22px 22px;text-align:center;max-width:320px;width:100%;box-shadow:0 0 0 2px var(--jj-line);animation:popin .35s cubic-bezier(.2,.9,.4,1.3)}
+.win .em{font-size:60px;line-height:1}
+.win h2{font-family:'Fraunces',Georgia,serif;font-size:28px;margin:8px 0 6px;font-weight:900}
+.win p{font-size:16px;color:var(--muted);line-height:1.45;margin-bottom:12px}
+.win .path{font-family:'Fraunces',Georgia,serif;font-weight:900;font-size:17px;color:var(--g-deep);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
+.win .pw-stars{display:inline-flex;gap:4px;margin-bottom:14px}
+.bigbtn{display:block;width:100%;min-height:54px;border:none;border-radius:16px;background:var(--g-deep);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.bigbtn.alt{background:var(--g-soft);color:var(--g-deep);margin-top:10px}
+@keyframes popin{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.confetti{position:fixed;top:-20px;font-size:22px;pointer-events:none;z-index:70;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="screen on" id="pick">
+    <div class="bar">
+      <a class="round" href="index.html" aria-label="Back to all games"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1033" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+      <div class="title"><h1>FourWords</h1><p>Change one letter at a time</p></div>
+      <div class="chip" id="pickScore"></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-3" aria-selected="true">🌱 Sprout<small>3 letters · 3 steps</small></button>
+      <button class="tab" role="tab" id="tab-4" aria-selected="false">🌸 Bloom<small>4 letters · 4 steps</small></button>
+    </div>
+    <div class="how"><b>How to play:</b> turn the top word into the goal word. Tap a letter, then pick a new one. Every step has to be a real word! <b>CAT ➜ COT ➜ DOT ➜ DOG</b></div>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <section class="screen" id="play">
+    <div class="bar">
+      <button class="round" id="back" aria-label="Back to puzzles"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A1033" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="title"><h1>FourWords</h1><p id="pzName"></p></div>
+      <div class="chip" id="playScore"></div>
+    </div>
+    <div class="ladder" id="ladder" aria-live="polite"></div>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="tools">
+      <button class="tool" id="undoBtn">↩ Undo</button>
+      <button class="tool" id="hintBtn">💡 Hint</button>
+      <button class="tool" id="readBtn">🔊 Hear the goal</button>
+    </div>
+    <div class="kb off" id="kb"></div>
+  </section>
+</div>
+
+<div class="scrim" id="winScrim" role="dialog" aria-modal="true" aria-labelledby="winTitle">
+  <div class="win">
+    <div class="em">🪜</div>
+    <h2 id="winTitle">You climbed it!</h2>
+    <div class="path" id="winPath"></div>
+    <p id="winBody"></p>
+    <div id="winStars"></div>
+    <button class="bigbtn" id="nextPz">Next ladder</button>
+    <button class="bigbtn alt" id="toPick">All ladders</button>
+  </div>
+</div>
+
+<script src="assets/pw.js"></script>
+<script src="assets/words-en.js"></script>
+<script>
+/* Each ladder: start, goal, and one way to solve it (used for hints). Any real words work. */
+var LADDERS = {
+  3: ["top tip tie pie","lip tip tin win","mud mad bad bed","rat bat but bus","run ran can cap","pay say sat sit",
+      "new net set sea","pen pan pay day","fun fan can car","pig big bog boy","big bin tin ten","tip tin pin pan",
+      "pet pat bat bag","van can cap cup","tap map mad sad","see set let leg","hat sat sit six","sun son ton tin",
+      "map may day dry","hay bay boy toy","net set sea tea","way hay hat hot","nut hut hum gum","jet let lit kit"],
+  4: ["wave cave care dare dark","five live love lose nose","toad told gold golf wolf","time tame fame fate mate",
+      "sand land lane late gate","seal sell tell till tile","goat boat bolt bold cold","bird bind kind king sing",
+      "kind find fine nine nice","milk mile mice rice ride","game same some sole mole","bake fake face race rice",
+      "book boot boat beat bear","lake make male pale pile","warm farm fare care cake","dogs logs legs lets nets",
+      "shop ship skip skin spin","rope hope hole hold gold","mile pile pole poll pool","boat coat coal cool tool",
+      "foot boot boat beat bean","wind wild will bill bell","team beam beat neat nest","song sang sand send seed"]
+};
+var VALID = new Set(PW_WORDS.split(' ').map(function(t){ return t.charAt(0)==='*' ? t.slice(1) : t; }));
+var COMMON = new Set(PW_WORDS.split(' ').filter(function(t){ return t.charAt(0)==='*'; }).map(function(t){ return t.slice(1); }));
+
+function solved(){ return PW.get('fourwords').solved || []; }
+function starsFor(n){ return n >= 18 ? 3 : n >= 8 ? 2 : n >= 1 ? 1 : 0; }
+function scoreHtml(){ return PW.stars(1,1,'#FFB300',18) + '<span>' + solved().length + '</span>'; }
+function show(id){ document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); }); }
+
+/* ---------- Picker ---------- */
+var size = 3;
+try { var ss = parseInt(sessionStorage.getItem('fw-size'),10); if (ss===3||ss===4) size = ss; } catch(e){}
+function renderPick(){
+  document.getElementById('pickScore').innerHTML = scoreHtml();
+  [3,4].forEach(function(n){ document.getElementById('tab-'+n).setAttribute('aria-selected', String(n===size)); });
+  var done = solved(), box = document.getElementById('plist'); box.innerHTML='';
+  LADDERS[size].forEach(function(line, i){
+    var w = line.split(' '), id = size+'-'+i, ok = done.indexOf(id) >= 0;
+    var b = document.createElement('button'); b.className = 'pz' + (ok ? ' done' : '');
+    b.innerHTML = w[0].toUpperCase() + ' <span class="ar" aria-hidden="true">➜</span> ' + w[w.length-1].toUpperCase() + (ok ? ' ✓' : '');
+    b.setAttribute('aria-label', 'Turn ' + w[0] + ' into ' + w[w.length-1] + (ok ? ', solved' : ''));
+    b.onclick = function(){ start(size, i); };
+    box.appendChild(b);
+  });
+}
+[3,4].forEach(function(n){ document.getElementById('tab-'+n).onclick = function(){ size=n; try{sessionStorage.setItem('fw-size',n);}catch(e){} renderPick(); }; });
+
+/* ---------- Play ---------- */
+var P = null, steps = [], pick = -1, hintLevel = 0;
+function start(n, i){
+  var w = LADDERS[n][i].split(' ');
+  P = {n:n, i:i, id:n+'-'+i, start:w[0], goal:w[w.length-1], path:w, par:w.length-1};
+  steps = [P.start]; pick = -1; hintLevel = 0;
+  document.getElementById('pzName').textContent = P.start.toUpperCase() + ' ➜ ' + P.goal.toUpperCase() + ' · ' + P.par + ' steps';
+  document.getElementById('playScore').innerHTML = scoreHtml();
+  setMsg('Tap a letter to change it', '');
+  var vw = Math.min(window.innerWidth, 520);
+  document.documentElement.style.setProperty('--t', Math.floor(Math.min(64, (vw - 150) / n)) + 'px');
+  render(); show('play');
+}
+function cur(){ return steps[steps.length-1]; }
+function setMsg(t, cls){ var m=document.getElementById('msg'); m.textContent=t; m.className='msg '+(cls||''); }
+function tilesHtml(word, cls, changed){
+  return word.split('').map(function(ch, k){ return '<span class="tile'+(changed===k?' ch':'')+'">'+ch+'</span>'; }).join('');
+}
+function render(){
+  var L = document.getElementById('ladder'), h = '';
+  var reached = cur() === P.goal;
+  // Older steps, small
+  var firstShown = Math.max(0, steps.length-1-3);   // keep the screen tidy on long climbs
+  if (firstShown > 0) h += '<div class="dots" aria-hidden="true">'+steps[0].toUpperCase()+' • • •</div>';
+  for (var s=firstShown; s<steps.length-1; s++){
+    var ch = s===0 ? -1 : diffAt(steps[s-1], steps[s]);
+    h += '<div class="rung past">'+tilesHtml(steps[s], '', ch)+'</div>';
+  }
+  if (!reached){
+    h += '<div class="rung cur" id="curRung">' + cur().split('').map(function(c, k){
+      return '<button class="tile'+(k===pick?' pick':'')+'" data-k="'+k+'" aria-label="Letter '+c+(k===pick?', picked':'')+'">'+c+'</button>';
+    }).join('') + '</div>';
+    var left = Math.max(1, P.par - (steps.length-1) - 1);
+    h += '<div class="dots" aria-hidden="true">' + Array(Math.min(left,3)+1).join('•') + '</div>';
+  }
+  h += '<div class="rung goal'+(reached?' reached':'')+'"><span class="tag">Goal</span>'+tilesHtml(P.goal)+'</div>';
+  L.innerHTML = h;
+  L.querySelectorAll('.rung.cur .tile').forEach(function(b){ b.onclick = function(){ pick = +b.dataset.k; render(); setMsg('Now pick a new letter', ''); }; });
+  document.getElementById('kb').classList.toggle('off', pick < 0);
+  document.getElementById('undoBtn').disabled = steps.length < 2;
+}
+function diffAt(a, b){ for (var k=0;k<a.length;k++) if (a[k]!==b[k]) return k; return -1; }
+
+function typeLetter(ch){
+  if (!P || cur()===P.goal) return;
+  ch = ch.toLowerCase();
+  if (pick < 0){ setMsg('First tap the letter you want to change ☝️', ''); nudge(); return; }
+  var w = cur(), nw = w.slice(0,pick) + ch + w.slice(pick+1);
+  if (nw === w){ setMsg('That’s the same letter! Try a different one', ''); return; }
+  if (steps.indexOf(nw) >= 0){ setMsg(nw.toUpperCase()+' is already on your ladder', ''); nudge(); return; }
+  if (!VALID.has(nw)){ setMsg(nw.toUpperCase()+' isn’t a word. Try another letter!', ''); nudge(); return; }
+  steps.push(nw); pick = -1; hintLevel = 0;
+  PW.speak(nw);
+  if (nw === P.goal){ render(); setMsg('You made it! 🎉', 'good'); setTimeout(win, 500); return; }
+  setMsg((COMMON.has(nw) ? '✅ ' : '🦄 ') + nw.toUpperCase() + '! Keep going', 'good');
+  render();
+}
+function nudge(){ var r=document.getElementById('curRung'); if(!r) return; r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); }
+
+// Hint: find a short way from here to the goal using everyday words.
+function bestNext(){
+  var from = cur(), goal = P.goal, n = from.length;
+  var q = [from], prev = {}; prev[from] = null;
+  var pool = COMMON;
+  while (q.length){
+    var u = q.shift();
+    if (u === goal) break;
+    for (var k=0;k<n;k++) for (var c=97;c<123;c++){
+      var v = u.slice(0,k)+String.fromCharCode(c)+u.slice(k+1);
+      if (v!==u && !(v in prev) && (pool.has(v) || v===goal) && steps.indexOf(v) < 0){ prev[v]=u; q.push(v); }
+    }
+  }
+  if (!(goal in prev)) return null;
+  var t = goal; while (prev[t] !== from && prev[t] !== null) t = prev[t];
+  return t;
+}
+function hint(){
+  if (cur()===P.goal) return;
+  var nx = bestNext();
+  if (!nx){ setMsg('Tricky! Try ↩ Undo and a different path', ''); return; }
+  var k = diffAt(cur(), nx);
+  if (hintLevel === 0){
+    pick = k; render();
+    var t = document.querySelectorAll('#curRung .tile')[k]; if (t) t.classList.add('hinted');
+    setMsg('💡 Try changing this letter', ''); hintLevel = 1;
+  } else {
+    pick = k; render();
+    setMsg('💡 Change it to ' + nx[k].toUpperCase() + ' to make ' + nx.toUpperCase(), '');
+  }
+}
+function win(){
+  var before = solved().length;
+  var g = PW.update('fourwords', function(g){ g.solved = g.solved || []; if (g.solved.indexOf(P.id)<0) g.solved.push(P.id); g.stars = starsFor(g.solved.length); });
+  var count = g.solved.length, earned = starsFor(count) > starsFor(before), used = steps.length-1;
+  document.getElementById('winPath').textContent = steps.join(' ➜ ');
+  var body = used <= P.par ? 'Perfect climb in ' + used + ' steps!' : 'You did it in ' + used + ' steps.';
+  if (earned) body += ' You earned a new star! ⭐';
+  document.getElementById('winBody').textContent = body;
+  document.getElementById('winStars').innerHTML = PW.stars(g.stars, 3, '#FFB300', 30);
+  document.getElementById('playScore').innerHTML = scoreHtml();
+  document.getElementById('winScrim').classList.add('show');
+  document.getElementById('nextPz').focus();
+  confetti();
+}
+function confetti(){
+  var bits=['🌱','⭐','💚','✨','🪜'];
+  for (var i=0;i<18;i++){ var s=document.createElement('span'); s.className='confetti'; s.textContent=bits[i%bits.length];
+    s.style.left=(Math.random()*100)+'vw'; s.style.animationDelay=(Math.random()*.4)+'s'; document.body.appendChild(s);
+    setTimeout(function(el){ return function(){ el.remove(); }; }(s), 2200); }
+}
+
+(function(){
+  var kb = document.getElementById('kb');
+  ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'].forEach(function(row){
+    var r = document.createElement('div'); r.className='kr';
+    row.split('').forEach(function(ch){ var b=document.createElement('button'); b.className='key'; b.textContent=ch; b.setAttribute('aria-label',ch); b.onclick=function(){ typeLetter(ch); }; r.appendChild(b); });
+    kb.appendChild(r);
+  });
+})();
+document.addEventListener('keydown', function(e){
+  if (!document.getElementById('play').classList.contains('on') || e.metaKey || e.ctrlKey) return;
+  if (/^[a-zA-Z]$/.test(e.key)) typeLetter(e.key);
+  else if (e.key==='ArrowLeft' && P){ pick = Math.max(0, (pick<0?0:pick-1)); render(); }
+  else if (e.key==='ArrowRight' && P){ pick = Math.min(P.n-1, pick+1); render(); }
+  else if (e.key==='Backspace') document.getElementById('undoBtn').click();
+});
+document.getElementById('undoBtn').onclick = function(){ if (steps.length>1){ steps.pop(); pick=-1; hintLevel=0; render(); setMsg('Took one step back', ''); } };
+document.getElementById('hintBtn').onclick = hint;
+document.getElementById('readBtn').onclick = function(){ PW.speak('Turn ' + cur() + ' into ' + P.goal + '.'); };
+if (!PW.canSpeak()) document.getElementById('readBtn').style.display='none';
+document.getElementById('back').onclick = function(){ renderPick(); show('pick'); };
+document.getElementById('toPick').onclick = function(){ document.getElementById('winScrim').classList.remove('show'); renderPick(); show('pick'); };
+document.getElementById('nextPz').onclick = function(){
+  document.getElementById('winScrim').classList.remove('show');
+  if (P.i+1 < LADDERS[P.n].length) start(P.n, P.i+1); else { size = 4; start(4, 0); }
+};
+renderPick();
+</script>
+</body>
+</html>
